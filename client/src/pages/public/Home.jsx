@@ -17,6 +17,12 @@ function Home() {
   }, []);
 
   return (
+    <main className="register-page">
+<section className="register-visual">
+<Link to="/" className="register-brand">
+<span className="register-brand-icon">M</span>
+<span>moregains<span className="brand-dot">\.</span></span>
+</Link>
     <>
       <Navbar />
       <Hero />
