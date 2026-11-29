@@ -5,11 +5,13 @@ import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
 
 function AppRoutes() {
-return (
-<Route path="/" element={} />
-<Route path="/login" element={} />
-<Route path="/register" element={} />
-);
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+    </Routes>
+  );
 }
 
 export default AppRoutes;
