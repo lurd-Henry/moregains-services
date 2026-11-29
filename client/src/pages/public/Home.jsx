@@ -18,10 +18,6 @@ function Home() {
 
   return (
     <>
-      <Link to="/" className="register-brand">
-<span className="register-brand-icon">M</span>
-<span>moregains<span className="brand-dot">\.</span></span>
-</Link>
       <Navbar />
       <Hero />
       <Features />
