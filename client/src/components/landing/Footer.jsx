@@ -29,6 +29,7 @@ function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Moregains Services.</span>
         <span>Empowering Businesses. Financing Growth.</span>
+        <span>Developed by <b>Lurd Henry</b></span>
       </div>
     </footer>
   );
