@@ -53,6 +53,7 @@ const navigation = {
       items: [
         { label: "Notifications", path: "/dashboard/notifications", icon: Bell },
         { label: "Settings", path: "/dashboard/settings", icon: Settings },
+        { label: "Support", path: "/dashboard/support", icon: HelpCircle },
       ],
     },
   ],
