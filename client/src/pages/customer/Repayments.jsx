@@ -13,7 +13,7 @@ import {
   CreditCard,
 } from "lucide-react";
 
-import DashboardLayout from "../../components/layout/DashboardLayout.jsx";
+import DashboardLayout from "../../layouts/DashboardLayout.jsx";
 import { loans } from "../../data/loans";
 import {
   repayments,
