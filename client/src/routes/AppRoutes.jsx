@@ -14,6 +14,7 @@ import LoanDetails from "../pages/customer/LoanDetails";
 import Repayments from "../pages/customer/Repayments";
 import RepaymentDetails from "../pages/customer/RepaymentDetails";
 import Notifications from "../pages/customer/Notifications";
+import Settings from "../pages/customer/Settings";
 
 function AppRoutes() {
   return (
@@ -32,6 +33,7 @@ function AppRoutes() {
       <Route path="/dashboard/repayments" element={<Repayments />} />
       <Route path="/dashboard/repayments/:id" element={<RepaymentDetails />} />
       <Route path="/dashboard/notifications" element={<Notifications />} />
+      <Route path="/dashboard/settings" element={<Settings />} />
     </Routes>
   );
 }
