@@ -9,7 +9,7 @@ import {
   Receipt,
 } from "lucide-react";
 
-import DashboardLayout from "../../layout/DashboardLayout.jsx";
+import DashboardLayout from "../../layouts/DashboardLayout.jsx";
 import {
   loans,
   formatLoanCurrency,
