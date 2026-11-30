@@ -2391,3 +2391,271 @@ margin-bottom: 30px;
     padding: 17px 0;
   }
 }
+
+/* =========================================
+   MOREGAINS EXPANDED FOOTER
+========================================= */
+
+.mg-footer {
+  max-width: none;
+  margin: 0;
+  padding: 75px max(35px, calc((100% - 1170px) / 2)) 25px;
+  display: block;
+  border: 0;
+  background: var(--mg-green-dark);
+  color: white;
+}
+
+.mg-footer-main {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 75px;
+  padding-bottom: 60px;
+}
+
+.mg-footer .mg-brand {
+  color: white;
+}
+
+.mg-footer .mg-brand-mark {
+  background: var(--mg-lime);
+  color: var(--mg-green);
+}
+
+.mg-footer-brand > p {
+  max-width: 310px;
+  margin: 23px 0;
+  color: #b8c9bf;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.mg-footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.mg-footer-contact a,
+.mg-footer-contact span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d4e0d8;
+  font-size: 11px;
+}
+
+.mg-footer-contact svg {
+  color: var(--mg-lime);
+}
+
+.mg-footer-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.mg-footer-socials a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff25;
+  border-radius: 10px;
+  color: white;
+  transition: 0.2s ease;
+}
+
+.mg-footer-socials a:hover {
+  background: var(--mg-lime);
+  border-color: var(--mg-lime);
+  color: var(--mg-green);
+}
+
+.mg-footer-groups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.mg-footer-group h4 {
+  margin: 8px 0 22px;
+  color: white;
+  font-size: 12px;
+}
+
+.mg-footer-group a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  margin-bottom: 16px;
+  color: #b8c9bf;
+  font-size: 10px;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.mg-footer-group a svg {
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mg-footer-group a:hover {
+  color: var(--mg-lime);
+}
+
+.mg-footer-group a:hover svg {
+  opacity: 1;
+}
+
+.mg-footer-account {
+  padding: 23px 25px;
+  margin-bottom: 30px;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+  background: #ffffff09;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mg-footer-account > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.mg-footer-account-dot {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--mg-lime);
+  box-shadow: 0 0 0 5px #d9f47720;
+}
+
+.mg-footer-account strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+
+.mg-footer-account p {
+  color: #b8c9bf;
+  font-size: 10px;
+}
+
+.mg-footer-account-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-footer-account-actions a {
+  padding: 11px 15px;
+  border-radius: 8px;
+  background: var(--mg-lime);
+  color: var(--mg-green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mg-footer-account-actions a:last-child {
+  border: 1px solid #ffffff35;
+  background: transparent;
+  color: white;
+}
+
+.mg-footer-bottom {
+  padding-top: 23px;
+  border-top: 1px solid #ffffff20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 17px;
+  color: #aebfb5;
+  font-size: 10px;
+}
+
+.mg-footer-bottom > div {
+  display: flex;
+  gap: 20px;
+}
+
+.mg-footer-bottom a {
+  color: #cbd8cf;
+}
+
+.mg-footer-bottom a:hover {
+  color: var(--mg-lime);
+}
+
+/* FOOTER RESPONSIVENESS */
+
+@media (max-width: 950px) {
+  .mg-footer {
+    padding: 60px 30px 25px;
+  }
+
+  .mg-footer-main {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+
+@media (max-width: 650px) {
+  .mg-footer {
+    padding: 55px 22px 25px;
+  }
+
+  .mg-footer-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 20px;
+  }
+
+  .mg-footer-account {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-footer-account-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .mg-footer-account-actions a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .mg-footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-footer-bottom > div {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .mg-footer-groups {
+    gap: 25px 12px;
+  }
+
+  .mg-footer-group a {
+    font-size: 9px;
+  }
+
+  .mg-footer-account-actions {
+    flex-direction: column;
+  }
+
+  .mg-footer-account-actions a {
+    width: 100%;
+  }
+}
