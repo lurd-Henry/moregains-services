@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
 import {
   LayoutDashboard,
   FileText,
@@ -20,30 +21,105 @@ import {
   ClipboardList,
   BarChart3,
   ShieldCheck,
+  UserRound,
+  Building2,
+  Banknote,
+  Receipt,
+  History,
+  UserCog,
+  Landmark,
 } from "lucide-react";
 
 const navigation = {
   customer: [
-    { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
-    { label: "My Applications", path: "/dashboard/applications", icon: FileText },
-    { label: "My Loans", path: "/dashboard/loans", icon: Wallet },
-    { label: "Repayments", path: "/dashboard/repayments", icon: CreditCard },
-    { label: "Business Profile", path: "/dashboard/business", icon: Store },
-    { label: "Notifications", path: "/dashboard/notifications", icon: Bell },
-    { label: "Settings", path: "/dashboard/settings", icon: Settings },
+    {
+      section: "MY ACCOUNT",
+      items: [
+        { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
+        { label: "My Profile", path: "/dashboard/profile", icon: UserRound },
+        { label: "Business Profile", path: "/dashboard/business", icon: Store },
+      ],
+    },
+    {
+      section: "FINANCIAL",
+      items: [
+        { label: "My Applications", path: "/dashboard/applications", icon: FileText },
+        { label: "My Loans", path: "/dashboard/loans", icon: Wallet },
+        { label: "Repayments", path: "/dashboard/repayments", icon: CreditCard },
+      ],
+    },
+    {
+      section: "PREFERENCES",
+      items: [
+        { label: "Notifications", path: "/dashboard/notifications", icon: Bell },
+        { label: "Settings", path: "/dashboard/settings", icon: Settings },
+      ],
+    },
   ],
 
   agent: [
-    { label: "Overview", path: "/agent/dashboard", icon: LayoutDashboard },
-    { label: "My Customers", path: "/agent/customers", icon: Users },
-    { label: "Verifications", path: "/agent/verifications", icon: ShieldCheck },
-    { label: "Field Visits", path: "/agent/visits", icon: MapPin },
-    { label: "Assessments", path: "/agent/assessments", icon: ClipboardCheck },
-    { label: "Recommendations", path: "/agent/recommendations", icon: ClipboardList },
-    { label: "Reports", path: "/agent/reports", icon: BarChart3 },
-    { label: "Notifications", path: "/agent/notifications", icon: Bell },
-    { label: "Settings", path: "/agent/settings", icon: Settings },
+    {
+      section: "WORKSPACE",
+      items: [
+        { label: "Overview", path: "/agent/dashboard", icon: LayoutDashboard },
+        { label: "My Profile", path: "/agent/profile", icon: UserRound },
+        { label: "My Customers", path: "/agent/customers", icon: Users },
+        { label: "Verifications", path: "/agent/verifications", icon: ShieldCheck },
+        { label: "Field Visits", path: "/agent/visits", icon: MapPin },
+        { label: "Assessments", path: "/agent/assessments", icon: ClipboardCheck },
+        { label: "Recommendations", path: "/agent/recommendations", icon: ClipboardList },
+      ],
+    },
+    {
+      section: "MANAGEMENT",
+      items: [
+        { label: "Reports", path: "/agent/reports", icon: BarChart3 },
+        { label: "Notifications", path: "/agent/notifications", icon: Bell },
+        { label: "Settings", path: "/agent/settings", icon: Settings },
+      ],
+    },
   ],
+
+  admin: [
+    {
+      section: "OVERVIEW",
+      items: [
+        { label: "Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
+      ],
+    },
+    {
+      section: "MANAGEMENT",
+      items: [
+        { label: "Customers", path: "/admin/customers", icon: Users },
+        { label: "Agents", path: "/admin/agents", icon: UserCog },
+        { label: "Districts", path: "/admin/districts", icon: MapPin },
+        { label: "Applications", path: "/admin/applications", icon: FileText },
+      ],
+    },
+    {
+      section: "FINANCIAL",
+      items: [
+        { label: "Loans", path: "/admin/loans", icon: Wallet },
+        { label: "Disbursements", path: "/admin/disbursements", icon: Banknote },
+        { label: "Repayments", path: "/admin/repayments", icon: Receipt },
+      ],
+    },
+    {
+      section: "ADMINISTRATION",
+      items: [
+        { label: "Reports", path: "/admin/reports", icon: BarChart3 },
+        { label: "Audit Logs", path: "/admin/audit-logs", icon: History },
+        { label: "My Profile", path: "/admin/profile", icon: UserRound },
+        { label: "Settings", path: "/admin/settings", icon: Settings },
+      ],
+    },
+  ],
+};
+
+const roleLabels = {
+  customer: "Customer",
+  agent: "Field Agent",
+  admin: "Administrator",
 };
 
 function DashboardLayout({
@@ -53,17 +129,31 @@ function DashboardLayout({
   user = {},
 }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const location = useLocation();
 
-  const links = navigation[role] || navigation.customer;
+  const sections = navigation[role] || navigation.customer;
 
-  const roleLabel = {
-    customer: "Customer",
-    agent: "Field Agent",
-    admin: "Administrator",
-  };
+  const initials =
+    user.initials ||
+    user.name
+      ?.split(" ")
+      .map((word) => word[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() ||
+    "MG";
 
-  const initials = user.initials || "MG";
   const name = user.name || "Moregains User";
+  const roleLabel = roleLabels[role] || "Customer";
+
+  const isActive = (path) => {
+    if (path === "/dashboard" || path === "/agent/dashboard" || path === "/admin/dashboard") {
+      return location.pathname === path;
+    }
+
+    return location.pathname === path ||
+      location.pathname.startsWith(`${path}/`);
+  };
 
   return (
     <div className="mg-dashboard">
@@ -88,32 +178,38 @@ function DashboardLayout({
           </span>
         </Link>
 
-        <div className="mg-sidebar-section">
-          <span className="mg-sidebar-label">WORKSPACE</span>
+        {sections.map((section) => (
+          <div className="mg-sidebar-section" key={section.section}>
 
-          <nav className="mg-sidebar-nav">
-            {links.map((item) => {
-              const Icon = item.icon;
-              const active = activePage === item.label;
+            <span className="mg-sidebar-label">
+              {section.section}
+            </span>
 
-              return (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  className={`mg-sidebar-link ${active ? "active" : ""}`}
-                  onClick={() => setSidebarOpen(false)}
-                >
-                  <Icon size={19} />
-                  <span>{item.label}</span>
+            <nav className="mg-sidebar-nav">
+              {section.items.map((item) => {
+                const Icon = item.icon;
+                const active = isActive(item.path);
 
-                  {item.label === "Notifications" && (
-                    <span className="mg-notification-dot" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    className={`mg-sidebar-link ${active ? "active" : ""}`}
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <Icon size={19} />
+                    <span>{item.label}</span>
+
+                    {item.label === "Notifications" && (
+                      <span className="mg-notification-dot" />
+                    )}
+                  </Link>
+                );
+              })}
+            </nav>
+
+          </div>
+        ))}
 
         <div className="mg-sidebar-help">
           <div className="mg-help-icon">
@@ -140,6 +236,7 @@ function DashboardLayout({
         <header className="mg-dashboard-header">
 
           <div className="mg-header-left">
+
             <button
               className="mg-mobile-menu"
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -150,32 +247,44 @@ function DashboardLayout({
 
             <div>
               <span className="mg-header-eyebrow">
-                {roleLabel[role] || "CUSTOMER"} WORKSPACE
+                {roleLabel.toUpperCase()} WORKSPACE
               </span>
 
               <h2>{activePage}</h2>
             </div>
+
           </div>
 
           <div className="mg-header-right">
 
-            <button className="mg-header-icon" aria-label="Notifications">
+            <Link
+              to={`/${role === "customer" ? "dashboard" : role}/notifications`}
+              className="mg-header-icon"
+              aria-label="Notifications"
+            >
               <Bell size={20} />
               <span />
-            </button>
+            </Link>
 
-            <div className="mg-user-profile">
-              <div className="mg-user-avatar">{initials}</div>
+            <Link
+              to={`/${role === "customer" ? "dashboard" : role}/profile`}
+              className="mg-user-profile"
+            >
+              <div className="mg-user-avatar">
+                {initials}
+              </div>
 
               <div className="mg-user-details">
                 <strong>{name}</strong>
-                <small>{roleLabel[role] || "Customer"}</small>
+                <small>{roleLabel}</small>
               </div>
 
               <ChevronDown size={16} />
-            </div>
+
+            </Link>
 
           </div>
+
         </header>
 
         <div className="mg-dashboard-content">
