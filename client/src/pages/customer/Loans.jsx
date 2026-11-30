@@ -11,7 +11,7 @@ import {
   ChevronRight,
   HandCoins,
 } from "lucide-react";
-import DashboardLayout from "../../components/layout/DashboardLayout.jsx";
+import DashboardLayout from "../../layout/DashboardLayout.jsx";
 import { loans, formatLoanCurrency, formatLoanDate } from "../../data/loans";
 
 function Loans() {
