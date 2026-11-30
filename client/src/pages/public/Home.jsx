@@ -12,6 +12,7 @@ import {
   X
 } from "lucide-react";
 import { useState } from "react";
+import Footer from "../../components/layout/Footer";
 
 function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -44,6 +45,7 @@ function Home() {
           className="mg-menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X /> : <Menu />}
         </button>
@@ -73,6 +75,7 @@ function Home() {
             <Link to="/register" className="mg-primary-button">
               Get started <ArrowRight size={18} />
             </Link>
+
             <Link to="/login" className="mg-secondary-button">
               Access your account
             </Link>
@@ -95,14 +98,18 @@ function Home() {
 
           <div className="mg-preview-balance">
             <span>YOUR FINANCIAL JOURNEY</span>
+
             <div className="mg-preview-amount">₦120,000</div>
+
             <div className="mg-preview-status">
               <CheckCircle2 size={15} />
               Example loan amount
             </div>
+
             <div className="mg-preview-progress">
               <span />
             </div>
+
             <div className="mg-preview-progress-text">
               <span>Business financing</span>
               <span>Explore opportunities</span>
@@ -113,10 +120,12 @@ function Home() {
             <div className="mg-preview-icon">
               <Wallet size={21} />
             </div>
+
             <div>
               <strong>One step at a time.</strong>
               <span>Track your application and progress.</span>
             </div>
+
             <ArrowUpRight size={20} />
           </div>
 
@@ -132,10 +141,12 @@ function Home() {
           <ShieldCheck size={21} />
           <span>Structured verification</span>
         </div>
+
         <div>
           <Store size={21} />
           <span>Business focused</span>
         </div>
+
         <div>
           <Clock3 size={21} />
           <span>Organized application process</span>
@@ -145,10 +156,12 @@ function Home() {
       <section className="mg-benefits" id="benefits">
         <div className="mg-section-heading">
           <span className="mg-section-tag">WHY MOREGAINS</span>
+
           <h2>
             Financial support with
             <span> business in mind.</span>
           </h2>
+
           <p>
             Every business journey is different.
             Your financing experience should recognize that.
@@ -160,11 +173,14 @@ function Home() {
             <div className="mg-benefit-icon">
               <Wallet size={24} />
             </div>
+
             <h3>Business financing</h3>
+
             <p>
               Explore financing opportunities designed to support
               small businesses and entrepreneurs.
             </p>
+
             <ArrowUpRight size={19} />
           </article>
 
@@ -172,11 +188,14 @@ function Home() {
             <div className="mg-benefit-icon">
               <ShieldCheck size={24} />
             </div>
+
             <h3>Structured verification</h3>
+
             <p>
               A guided onboarding process for personal information,
               identity and business details.
             </p>
+
             <ArrowUpRight size={19} />
           </article>
 
@@ -184,11 +203,14 @@ function Home() {
             <div className="mg-benefit-icon">
               <TrendingUp size={24} />
             </div>
+
             <h3>Growth focused</h3>
+
             <p>
               A platform designed around the real needs of
               business owners and their growth journey.
             </p>
+
             <ArrowUpRight size={19} />
           </article>
         </div>
@@ -197,16 +219,19 @@ function Home() {
       <section className="mg-process" id="process">
         <div className="mg-process-copy">
           <span className="mg-section-tag">YOUR JOURNEY</span>
+
           <h2>
             From an idea
             <br />
             to <span>what's next.</span>
           </h2>
+
           <p>
             Getting started shouldn't feel complicated.
             Our onboarding journey is organized into clear steps
             so you can understand where you are and what comes next.
           </p>
+
           <Link to="/register" className="mg-primary-button">
             Start your journey <ArrowRight size={18} />
           </Link>
@@ -221,10 +246,12 @@ function Home() {
           ].map(([number, title, description]) => (
             <div className="mg-process-step" key={number}>
               <span>{number}</span>
+
               <div>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>
+
               <CheckCircle2 size={20} />
             </div>
           ))}
@@ -237,29 +264,13 @@ function Home() {
           <h2>Let's make gains together.</h2>
           <p>Take the first step towards your business goals.</p>
         </div>
+
         <Link to="/register" className="mg-cta-button">
           Get started <ArrowUpRight size={19} />
         </Link>
       </section>
 
-      <footer className="mg-footer">
-        <Link to="/" className="mg-brand">
-          <span className="mg-brand-mark">M</span>
-          <span>
-            moregains<span>.</span>
-            <small>SERVICES</small>
-          </span>
-        </Link>
-
-        <p>Empowering Businesses. Financing Growth.</p>
-
-        <div>
-          <Link to="/login">Log in</Link>
-          <Link to="/register">Register</Link>
-        </div>
-
-        <small>© {new Date().getFullYear()} Moregains Services.</small>
-      </footer>
+      <Footer />
     </main>
   );
 }
