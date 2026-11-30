@@ -3,6 +3,7 @@ import { Routes, Route } from "react-router-dom";
 import Home from "../pages/public/Home";
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
+import CustomerDashboard from "../pages/customer/CustomerDashboard";
 
 function AppRoutes() {
   return (
