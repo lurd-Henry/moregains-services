@@ -4005,3 +4005,227 @@ margin-bottom: 30px;
     flex: 1;
   }
 }
+/* MOREGAINS BUSINESS PROFILE */
+
+.mg-business-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.mg-business-banner {
+  background: linear-gradient(120deg, #123f32, #315f4b);
+  color: white;
+  margin: -22px -22px 25px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.mg-business-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--mg-lime);
+  color: var(--mg-green);
+}
+
+.mg-business-banner > div:nth-child(2) {
+  flex: 1;
+  min-width: 150px;
+}
+
+.mg-business-banner span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  opacity: .8;
+}
+
+.mg-business-banner h2 {
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.mg-business-banner p {
+  font-size: 12px;
+  opacity: .8;
+}
+
+.mg-business-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  background: rgba(255,255,255,.13);
+  border-radius: 20px;
+  font-size: 11px !important;
+}
+
+.mg-business-form {
+  display: grid;
+  gap: 20px;
+}
+
+.mg-profile-input select {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--mg-text);
+  width: 100%;
+  font: inherit;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.mg-profile-input select:disabled {
+  opacity: 1;
+  appearance: none;
+}
+
+.mg-business-description label {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mg-business-description textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--mg-border);
+  background: #fbfcfa;
+  border-radius: 10px;
+  padding: 13px;
+  color: var(--mg-text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.mg-business-photos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mg-business-upload,
+.mg-business-empty {
+  width: 125px;
+  height: 115px;
+  border: 1px dashed #bdcbbd;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: var(--mg-muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.mg-business-upload {
+  cursor: pointer;
+  background: var(--mg-sage);
+}
+
+.mg-business-upload:hover {
+  border-color: var(--mg-green);
+  color: var(--mg-green);
+}
+
+.mg-business-photo {
+  position: relative;
+  width: 125px;
+  height: 115px;
+}
+
+.mg-business-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.mg-business-photo button {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  border: none;
+  background: white;
+  color: #c0392b;
+  border-radius: 50%;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.mg-business-photo-note {
+  font-size: 11px;
+  color: var(--mg-muted);
+  line-height: 1.6;
+}
+
+.mg-business-verification > p,
+.mg-business-info-text {
+  font-size: 12px;
+  color: var(--mg-muted);
+  line-height: 1.7;
+  margin: 12px 0 18px;
+}
+
+.mg-business-progress {
+  margin-bottom: 15px;
+}
+
+.mg-business-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.mg-business-progress-track {
+  height: 7px;
+  background: var(--mg-green-light);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mg-business-progress-track span {
+  display: block;
+  width: 75%;
+  height: 100%;
+  background: var(--mg-green);
+  border-radius: inherit;
+}
+
+@media (max-width: 850px) {
+  .mg-business-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .mg-business-banner {
+    margin: -17px -17px 20px;
+    padding: 20px 17px;
+  }
+
+  .mg-business-status {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mg-business-upload,
+  .mg-business-empty,
+  .mg-business-photo {
+    width: calc(50% - 6px);
+    height: 120px;
+  }
+}
