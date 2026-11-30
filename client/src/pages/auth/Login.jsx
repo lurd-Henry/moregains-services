@@ -1,192 +1,189 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
+  ArrowUpRight,
   ArrowLeft,
   Eye,
   EyeOff,
+  Phone,
   LockKeyhole,
-  Mail,
+  TrendingUp,
   ShieldCheck
 } from "lucide-react";
 
 function Login() {
+  const [role, setRole] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
-
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-    rememberMe: false
+  const [form, setForm] = useState({
+    phone: "",
+    password: ""
   });
 
-  const handleChange = (e) => {
-    const { name, value, checked, type } = e.target;
+  const [message, setMessage] = useState("");
 
-    setFormData({
-      ...formData,
-      [name]: type === "checkbox" ? checked : value
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    console.log("Login form:", formData);
-    alert("Authentication will be connected to the Moregains API soon.");
+    setMessage(
+      "Login is not connected to the authentication API yet. Your interface is ready."
+    );
   };
 
   return (
-    <div className="auth-page">
-
-      <div className="auth-visual">
-        <Link to="/" className="brand auth-brand">
-          <span className="brand-icon">M</span>
-          <span>
-            moregains<span className="brand-dot">.</span>
-          </span>
-        </Link>
-
-        <div className="auth-visual-content">
-          <span className="eyebrow">MOREGAINS SERVICES</span>
-
-          <h1>
-            Every great business
-            starts with an
-            <span> opportunity.</span>
-          </h1>
-
-          <p>
-            Your business journey matters. We're here to help
-            you access financial opportunities and take your
-            next big step.
-          </p>
-
-          <div className="auth-visual-note">
-            <ShieldCheck size={20} />
+    <main className="mg-login-page">
+      <div className="mg-login-shell">
+        <header className="mg-login-header">
+          <Link to="/" className="mg-brand">
+            <span className="mg-brand-mark">M</span>
             <span>
-              Building opportunities for growing businesses.
+              moregains<span>.</span>
+              <small>SERVICES</small>
             </span>
-          </div>
-        </div>
+          </Link>
 
-        <div className="auth-visual-footer">
-          © {new Date().getFullYear()} Moregains Services
-        </div>
-      </div>
+          <span className="mg-login-header-tag">SECURE ACCESS</span>
+        </header>
 
-      <div className="auth-form-section">
-        <Link to="/" className="back-home">
-          <ArrowLeft size={16} /> Back to home
-        </Link>
-
-        <div className="auth-form-container">
-          <div className="auth-mobile-brand">
-            <span className="brand-icon">M</span>
-            <span>
-              moregains<span className="brand-dot">.</span>
+        <section className="mg-login-content">
+          <div className="mg-login-promo">
+            <span className="mg-pill">
+              <span className="mg-pill-dot" />
+              MORE POSSIBILITIES
             </span>
+
+            <h1>
+              A little boost.
+              <br />
+              A bigger tomorrow.
+              <TrendingUp className="mg-login-trend" size={36} />
+            </h1>
+
+            <p>
+              Your next step starts here. Access your
+              Moregains account and keep your business journey moving.
+            </p>
+
+            <div className="mg-login-promo-note">
+              <ShieldCheck size={20} />
+              <span>Supporting your business journey, one step at a time.</span>
+            </div>
           </div>
 
-          <span className="eyebrow">WELCOME BACK</span>
+          <div className="mg-login-card">
+            <Link to="/" className="mg-login-back">
+              <ArrowLeft size={17} /> Back to home
+            </Link>
 
-          <h2>Sign in to your account</h2>
-
-          <p className="auth-subtitle">
-            Enter your details to access your Moregains account.
-          </p>
-
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="email">Email address</label>
-
-              <div className="input-wrapper">
-                <Mail size={18} />
-
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                />
-              </div>
+            <div className="mg-login-heading">
+              <span className="mg-section-tag">WELCOME BACK</span>
+              <h2>Let's get you in.</h2>
+              <p>Enter your details to access your account.</p>
             </div>
 
-            <div className="form-group">
-              <div className="password-label">
+            <div className="mg-role-switch">
+              <button
+                type="button"
+                className={role === "customer" ? "active" : ""}
+                onClick={() => setRole("customer")}
+              >
+                Customer
+              </button>
+
+              <button
+                type="button"
+                className={role === "agent" ? "active" : ""}
+                onClick={() => setRole("agent")}
+              >
+                Agent
+              </button>
+            </div>
+
+            <form className="mg-login-form" onSubmit={handleSubmit}>
+              <div className="mg-login-field">
+                <label htmlFor="phone">Phone number</label>
+                <div className="mg-login-input">
+                  <Phone size={18} />
+                  <span className="mg-phone-prefix">+234</span>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="803 456 7890"
+                    value={form.phone}
+                    onChange={handleChange}
+                    autoComplete="tel"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="mg-login-field">
                 <label htmlFor="password">Password</label>
-                <Link to="/forgot-password">
-                  Forgot password?
-                </Link>
+                <div className="mg-login-input">
+                  <LockKeyhole size={18} />
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Enter your password"
+                    value={form.password}
+                    onChange={handleChange}
+                    autoComplete="current-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="mg-password-toggle"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label="Toggle password visibility"
+                  >
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  </button>
+                </div>
+
+                <div className="mg-forgot-row">
+                  <Link to="/forgot-password">Forgot password?</Link>
+                </div>
               </div>
 
-              <div className="input-wrapper">
-                <LockKeyhole size={18} />
+              {message && (
+                <div className="mg-login-message" role="status">
+                  {message}
+                </div>
+              )}
 
-                <input
-                  type={showPassword ? "text" : "password"}
-                  id="password"
-                  name="password"
-                  placeholder="Enter your password"
-                  value={formData.password}
-                  onChange={handleChange}
-                  required
-                />
+              <button type="submit" className="mg-login-submit">
+                Sign in <ArrowUpRight size={19} />
+              </button>
+            </form>
 
-                <button
-                  type="button"
-                  className="password-toggle"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={
-                    showPassword ? "Hide password" : "Show password"
-                  }
-                >
-                  {showPassword ? (
-                    <EyeOff size={18} />
-                  ) : (
-                    <Eye size={18} />
-                  )}
-                </button>
-              </div>
+            <div className="mg-login-register">
+              <span>NEW TO MOREGAINS?</span>
+              <p>
+                Don't have an account?
+                <Link to="/register"> Create one</Link>
+              </p>
             </div>
 
-            <label className="remember-option">
-              <input
-                type="checkbox"
-                name="rememberMe"
-                checked={formData.rememberMe}
-                onChange={handleChange}
-              />
-
-              <span>Remember me</span>
-            </label>
-
-            <button
-              type="submit"
-              className="btn btn-primary auth-submit"
-            >
-              Sign In
-            </button>
-          </form>
-
-          <div className="auth-divider">
-            <span>NEW TO MOREGAINS?</span>
+            <div className="mg-login-security">
+              <ShieldCheck size={16} />
+              Your account security matters to us.
+            </div>
           </div>
+        </section>
 
-          <p className="auth-register">
-            Don't have an account?
-            <Link to="/register"> Create one</Link>
-          </p>
-
-          <div className="auth-security">
-            <ShieldCheck size={16} />
-            Your account security matters to us.
-          </div>
-        </div>
+        <footer className="mg-login-footer">
+          <span>© {new Date().getFullYear()} Moregains Services</span>
+          <span>Empowering Businesses. Financing Growth.</span>
+        </footer>
       </div>
-
-    </div>
+    </main>
   );
 }
 
