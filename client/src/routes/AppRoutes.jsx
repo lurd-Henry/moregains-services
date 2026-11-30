@@ -6,6 +6,7 @@ import Register from "../pages/auth/Register";
 import CustomerDashboard from "../pages/customer/CustomerDashboard";
 import AgentDashboard from "../pages/agent/AgentDashboard";
 import Profile from "../pages/customer/Profile";
+import BusinessProfile from "../pages/customer/BusinessProfile";
 
 function AppRoutes() {
   return (
@@ -16,6 +17,7 @@ function AppRoutes() {
       <Route path="/dashboard" element={<CustomerDashboard />} />
       <Route path="/agent/dashboard" element={<AgentDashboard />} />
       <Route path="/dashboard/profile" element={<Profile />} />
+      <Route path="/dashboard/business" element={<BusinessProfile />} />
     </Routes>
   );
 }
