@@ -3421,3 +3421,296 @@ margin-bottom: 30px;
     margin-left: 50px;
   }
 }
+/* =========================================
+   MOREGAINS AGENT PORTAL
+========================================= */
+
+.mg-agent-district {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--mg-green);
+}
+
+.mg-agent-district small,
+.mg-agent-district strong {
+  display: block;
+}
+
+.mg-agent-district small {
+  font-size: 9px;
+  color: var(--mg-muted);
+  letter-spacing: 0.7px;
+  margin-bottom: 4px;
+}
+
+.mg-agent-district strong {
+  font-size: 13px;
+}
+
+.mg-agent-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--mg-green-light);
+  border: 1px solid #dce9d9;
+  border-radius: 12px;
+  padding: 15px 17px;
+  margin-bottom: 23px;
+  color: var(--mg-green);
+}
+
+.mg-agent-notice svg {
+  flex-shrink: 0;
+}
+
+.mg-agent-notice p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mg-agent-notice strong {
+  font-weight: 800;
+}
+
+.mg-agent-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mg-agent-customer-list {
+  margin-top: 20px;
+}
+
+.mg-agent-customer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-top: 1px solid var(--mg-border);
+}
+
+.mg-agent-customer-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.mg-agent-customer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mg-agent-customer-info strong,
+.mg-agent-customer-info small,
+.mg-agent-customer-info span {
+  display: block;
+}
+
+.mg-agent-customer-info strong {
+  font-size: 12px;
+}
+
+.mg-agent-customer-info small {
+  color: var(--mg-muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.mg-agent-customer-info span {
+  color: #9ba69b;
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.mg-status-pill.success {
+  color: #24734a;
+  background: #e4f5e9;
+}
+
+.mg-status-pill.review {
+  color: #526b9a;
+  background: #eaf0fb;
+}
+
+.mg-agent-view-link {
+  color: var(--mg-muted);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+
+.mg-agent-task-list {
+  margin-top: 20px;
+}
+
+.mg-agent-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid var(--mg-border);
+}
+
+.mg-agent-task-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mg-agent-task > div:nth-child(2) {
+  flex: 1;
+}
+
+.mg-agent-task strong,
+.mg-agent-task small {
+  display: block;
+}
+
+.mg-agent-task strong {
+  font-size: 11px;
+}
+
+.mg-agent-task small {
+  font-size: 10px;
+  color: var(--mg-muted);
+  margin-top: 5px;
+}
+
+.mg-agent-task > span {
+  font-size: 10px;
+  color: var(--mg-muted);
+}
+
+.mg-agent-district-card {
+  background: var(--mg-green);
+  color: white;
+  padding: 23px;
+  border-radius: 15px;
+}
+
+.mg-agent-map-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #ffffff1c;
+  color: var(--mg-lime);
+  margin-bottom: 20px;
+}
+
+.mg-agent-district-card .mg-section-eyebrow {
+  color: #b8d1b8;
+}
+
+.mg-agent-district-card h3 {
+  font-size: 19px;
+  margin: 9px 0;
+}
+
+.mg-agent-district-card > p {
+  color: #d2e1d5;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mg-agent-district-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  border-top: 1px solid #ffffff2b;
+  margin-top: 20px;
+  padding-top: 17px;
+}
+
+.mg-agent-district-stats strong,
+.mg-agent-district-stats small {
+  display: block;
+}
+
+.mg-agent-district-stats strong {
+  color: var(--mg-lime);
+  font-size: 22px;
+}
+
+.mg-agent-district-stats small {
+  color: #d2e1d5;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.mg-agent-performance {
+  margin-top: 22px;
+}
+
+.mg-agent-performance > div:not(.mg-performance-track) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.mg-agent-performance span {
+  font-size: 10px;
+  color: var(--mg-muted);
+}
+
+.mg-agent-performance strong {
+  font-size: 11px;
+  color: var(--mg-green);
+}
+
+.mg-performance-track {
+  height: 6px;
+  background: #edf1eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.mg-performance-track div {
+  height: 100%;
+  background: var(--mg-green);
+  border-radius: inherit;
+}
+
+@media (max-width: 1050px) {
+  .mg-agent-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .mg-agent-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-agent-district {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mg-agent-customer {
+    flex-wrap: wrap;
+  }
+
+  .mg-agent-customer .mg-status-pill {
+    margin-left: 54px;
+  }
+}
