@@ -9,6 +9,8 @@ import Profile from "../pages/customer/Profile";
 import BusinessProfile from "../pages/customer/BusinessProfile";
 import Applications from "../pages/customer/Applications";
 import ApplicationDetails from "../pages/customer/ApplicationDetails";
+import Loans from "../pages/customer/Loans";
+import LoanDetails from "../pages/customer/LoanDetails";
 
 function AppRoutes() {
   return (
@@ -22,6 +24,8 @@ function AppRoutes() {
       <Route path="/dashboard/business" element={<BusinessProfile />} />
       <Route path="/dashboard/applications" element={<Applications />} />
       <Route path="/dashboard/applications/:id" element={<ApplicationDetails />} />
+      <Route path="/dashboard/loans" element={<Loans />} />
+      <Route path="/dashboard/loans/:id" element={<LoanDetails />} />
     </Routes>
   );
 }
