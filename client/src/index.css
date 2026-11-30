@@ -849,7 +849,7 @@ overflow: hidden;
 
 .register-visual::before,
 .register-visual::after {
-content: “”;
+content: "";
 position: absolute;
 border: 1px solid rgba(255,255,255,0.09);
 border-radius: 50%;
