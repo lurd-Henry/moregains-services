@@ -6303,3 +6303,451 @@ margin-bottom: 30px;
     flex-direction: column;
   }
 }
+/* =====================================
+   CUSTOMER ACCOUNT SETTINGS
+===================================== */
+
+.mg-settings-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 35px;
+}
+
+.mg-settings-eyebrow {
+  display: inline-block;
+  color: var(--mg-muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.mg-settings-page .mg-page-heading {
+  margin-bottom: 25px;
+}
+
+.mg-settings-page .mg-page-heading h1 {
+  color: var(--mg-text);
+  font-size: 27px;
+  margin: 0 0 7px;
+}
+
+.mg-settings-page .mg-page-heading p {
+  color: var(--mg-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.mg-settings-card {
+  background: var(--mg-white);
+  border: 1px solid var(--mg-border);
+  border-radius: 16px;
+  padding: 23px;
+  margin-bottom: 18px;
+}
+
+.mg-settings-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.mg-settings-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--mg-green-light);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.mg-settings-card-heading h2 {
+  font-size: 16px;
+  color: var(--mg-text);
+  margin: 0 0 5px;
+}
+
+.mg-settings-card-heading p {
+  color: var(--mg-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.mg-settings-account {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-settings-avatar {
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background: var(--mg-green);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.mg-settings-account-info {
+  flex: 1;
+}
+
+.mg-settings-account-info h3 {
+  color: var(--mg-text);
+  font-size: 15px;
+  margin: 0 0 5px;
+}
+
+.mg-settings-account-info p {
+  color: var(--mg-muted);
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.mg-settings-status {
+  color: #278454;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mg-settings-outline-button {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--mg-green);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-settings-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding-top: 20px;
+}
+
+.mg-settings-info-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mg-settings-info-grid span {
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-settings-info-grid strong {
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-settings-group h3,
+.mg-settings-password-heading h3 {
+  color: var(--mg-text);
+  font-size: 13px;
+  margin: 0 0 13px;
+}
+
+.mg-settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0f3ef;
+}
+
+.mg-settings-toggle-row:last-child {
+  border-bottom: none;
+}
+
+.mg-settings-toggle-copy strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.mg-settings-toggle-copy p {
+  color: var(--mg-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.mg-settings-switch {
+  width: 43px;
+  height: 24px;
+  min-width: 43px;
+  padding: 3px;
+  border: none;
+  border-radius: 30px;
+  background: #dce3dc;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mg-settings-switch span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.mg-settings-switch.active {
+  background: var(--mg-green);
+}
+
+.mg-settings-switch.active span {
+  transform: translateX(19px);
+}
+
+.mg-settings-divider {
+  height: 1px;
+  background: var(--mg-border);
+  margin: 20px 0;
+}
+
+.mg-settings-password-heading {
+  margin-bottom: 17px;
+}
+
+.mg-settings-password-heading p {
+  color: var(--mg-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.mg-settings-password-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.mg-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.mg-settings-field label {
+  color: var(--mg-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mg-settings-field input,
+.mg-settings-field select {
+  width: 100%;
+  min-height: 43px;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  padding: 0 12px;
+  outline: none;
+  background: white;
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-settings-field input:focus,
+.mg-settings-field select:focus {
+  border-color: var(--mg-green);
+  box-shadow: 0 0 0 3px rgba(18, 63, 50, 0.07);
+}
+
+.mg-settings-show-password {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-settings-primary-button {
+  border: none;
+  border-radius: 8px;
+  background: var(--mg-green);
+  color: white;
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mg-settings-primary-button:hover {
+  background: var(--mg-green-dark);
+}
+
+.mg-settings-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mg-settings-security-note {
+  color: var(--mg-muted);
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+
+.mg-settings-demo-notice {
+  padding: 12px;
+  background: #fff8e8;
+  border: 1px solid #f2e3bd;
+  border-radius: 8px;
+  color: #856523;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+.mg-settings-save-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.mg-settings-save-row span {
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-settings-activity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.mg-settings-activity-icon {
+  width: 42px;
+  height: 42px;
+  background: var(--mg-sage);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.mg-settings-activity div:nth-child(2) {
+  flex: 1;
+}
+
+.mg-settings-activity strong {
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-settings-activity p {
+  color: var(--mg-muted);
+  font-size: 11px;
+  margin: 5px 0;
+}
+
+.mg-settings-activity div:nth-child(2) span {
+  color: var(--mg-muted);
+  font-size: 10px;
+}
+
+.mg-settings-current-badge {
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mg-settings-danger-button {
+  border: 1px solid #f0d6d6;
+  background: #fff7f7;
+  color: #b43b3b;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-settings-footer {
+  text-align: center;
+  padding: 15px 0;
+}
+
+.mg-settings-footer p {
+  color: var(--mg-text);
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.mg-settings-footer span {
+  color: var(--mg-muted);
+  font-size: 10px;
+}
+
+@media (max-width: 650px) {
+  .mg-settings-card {
+    padding: 17px;
+    border-radius: 13px;
+  }
+
+  .mg-settings-page .mg-page-heading h1 {
+    font-size: 23px;
+  }
+
+  .mg-settings-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mg-settings-account {
+    flex-wrap: wrap;
+  }
+
+  .mg-settings-account-info {
+    min-width: calc(100% - 75px);
+  }
+
+  .mg-settings-outline-button {
+    width: 100%;
+  }
+
+  .mg-settings-password-form {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .mg-settings-save-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mg-settings-save-row button {
+    width: 100%;
+  }
+
+  .mg-settings-activity {
+    flex-wrap: wrap;
+  }
+
+  .mg-settings-activity div:nth-child(2) {
+    min-width: calc(100% - 65px);
+  }
+}
