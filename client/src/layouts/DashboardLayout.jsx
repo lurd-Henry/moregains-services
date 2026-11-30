@@ -14,20 +14,56 @@ import {
   ChevronDown,
   HelpCircle,
   Leaf,
+  Users,
+  ClipboardCheck,
+  MapPin,
+  ClipboardList,
+  BarChart3,
+  ShieldCheck,
 } from "lucide-react";
 
-const customerLinks = [
-  { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
-  { label: "My Applications", path: "/dashboard/applications", icon: FileText },
-  { label: "My Loans", path: "/dashboard/loans", icon: Wallet },
-  { label: "Repayments", path: "/dashboard/repayments", icon: CreditCard },
-  { label: "Business Profile", path: "/dashboard/business", icon: Store },
-  { label: "Notifications", path: "/dashboard/notifications", icon: Bell },
-  { label: "Settings", path: "/dashboard/settings", icon: Settings },
-];
+const navigation = {
+  customer: [
+    { label: "Overview", path: "/dashboard", icon: LayoutDashboard },
+    { label: "My Applications", path: "/dashboard/applications", icon: FileText },
+    { label: "My Loans", path: "/dashboard/loans", icon: Wallet },
+    { label: "Repayments", path: "/dashboard/repayments", icon: CreditCard },
+    { label: "Business Profile", path: "/dashboard/business", icon: Store },
+    { label: "Notifications", path: "/dashboard/notifications", icon: Bell },
+    { label: "Settings", path: "/dashboard/settings", icon: Settings },
+  ],
 
-function DashboardLayout({ children, activePage = "Overview" }) {
+  agent: [
+    { label: "Overview", path: "/agent/dashboard", icon: LayoutDashboard },
+    { label: "My Customers", path: "/agent/customers", icon: Users },
+    { label: "Verifications", path: "/agent/verifications", icon: ShieldCheck },
+    { label: "Field Visits", path: "/agent/visits", icon: MapPin },
+    { label: "Assessments", path: "/agent/assessments", icon: ClipboardCheck },
+    { label: "Recommendations", path: "/agent/recommendations", icon: ClipboardList },
+    { label: "Reports", path: "/agent/reports", icon: BarChart3 },
+    { label: "Notifications", path: "/agent/notifications", icon: Bell },
+    { label: "Settings", path: "/agent/settings", icon: Settings },
+  ],
+};
+
+function DashboardLayout({
+  children,
+  activePage = "Overview",
+  role = "customer",
+  user = {},
+}) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const links = navigation[role] || navigation.customer;
+
+  const roleLabel = {
+    customer: "Customer",
+    agent: "Field Agent",
+    admin: "Administrator",
+  };
+
+  const initials = user.initials || "MG";
+  const name = user.name || "Moregains User";
 
   return (
     <div className="mg-dashboard">
@@ -53,10 +89,10 @@ function DashboardLayout({ children, activePage = "Overview" }) {
         </Link>
 
         <div className="mg-sidebar-section">
-          <span className="mg-sidebar-label">MENU</span>
+          <span className="mg-sidebar-label">WORKSPACE</span>
 
           <nav className="mg-sidebar-nav">
-            {customerLinks.map((item) => {
+            {links.map((item) => {
               const Icon = item.icon;
               const active = activePage === item.label;
 
@@ -114,7 +150,7 @@ function DashboardLayout({ children, activePage = "Overview" }) {
 
             <div>
               <span className="mg-header-eyebrow">
-                CUSTOMER PORTAL
+                {roleLabel[role] || "CUSTOMER"} WORKSPACE
               </span>
 
               <h2>{activePage}</h2>
@@ -129,11 +165,11 @@ function DashboardLayout({ children, activePage = "Overview" }) {
             </button>
 
             <div className="mg-user-profile">
-              <div className="mg-user-avatar">LH</div>
+              <div className="mg-user-avatar">{initials}</div>
 
               <div className="mg-user-details">
-                <strong>Henry Lawson</strong>
-                <small>Customer</small>
+                <strong>{name}</strong>
+                <small>{roleLabel[role] || "Customer"}</small>
               </div>
 
               <ChevronDown size={16} />
