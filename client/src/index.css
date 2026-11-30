@@ -4822,3 +4822,559 @@ margin-bottom: 30px;
     text-align: left;
   }
 }
+/* ================================
+   MOREGAINS — MY LOANS
+================================ */
+
+.mg-loans-apply-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 17px;
+  border-radius: 10px;
+  background: var(--mg-green);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mg-loan-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin: 25px 0 32px;
+}
+
+.mg-loan-summary-card {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 15px;
+  padding: 22px;
+}
+
+.mg-loan-summary-icon,
+.mg-loan-card-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.mg-loan-summary-card > span,
+.mg-loan-card-amounts span {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-loan-summary-card h2 {
+  margin: 9px 0 6px;
+  color: var(--mg-text);
+  font-size: 23px;
+}
+
+.mg-loan-summary-card small {
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-loans-section {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 16px;
+  padding: 23px;
+}
+
+.mg-loans-section-heading,
+.mg-loan-card-top,
+.mg-loan-card-bottom,
+.mg-loan-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.mg-loans-section-heading h2 {
+  color: var(--mg-text);
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.mg-loans-section-heading p,
+.mg-page-heading p {
+  color: var(--mg-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.mg-loans-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 9px;
+  color: var(--mg-muted);
+}
+
+.mg-loans-search input {
+  border: none;
+  outline: none;
+  width: 150px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.mg-loan-filters {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 22px 0;
+}
+
+.mg-loan-filters button {
+  white-space: nowrap;
+  border: 1px solid var(--mg-border);
+  background: white;
+  color: var(--mg-muted);
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mg-loan-filters button.selected {
+  background: var(--mg-green);
+  border-color: var(--mg-green);
+  color: white;
+}
+
+.mg-loan-list {
+  display: grid;
+  gap: 13px;
+}
+
+.mg-loan-card {
+  display: block;
+  padding: 19px;
+  border: 1px solid var(--mg-border);
+  border-radius: 13px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.mg-loan-card:hover {
+  border-color: var(--mg-green);
+  transform: translateY(-2px);
+}
+
+.mg-loan-card-top {
+  justify-content: flex-start;
+}
+
+.mg-loan-card-icon {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.mg-loan-card-title {
+  flex: 1;
+}
+
+.mg-loan-card-title h3 {
+  font-size: 14px;
+  color: var(--mg-text);
+  margin: 0 0 5px;
+}
+
+.mg-loan-card-title span {
+  font-size: 11px;
+  color: var(--mg-muted);
+}
+
+.mg-loan-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mg-loan-status.active {
+  background: #e7f5e9;
+  color: #278044;
+}
+
+.mg-loan-status.completed {
+  background: #eaf1e8;
+  color: #315e40;
+}
+
+.mg-loan-status.pending {
+  background: #fff4dc;
+  color: #a16b13;
+}
+
+.mg-loan-card-amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px 0;
+  margin-top: 15px;
+  border-top: 1px solid var(--mg-border);
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-loan-card-amounts strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.mg-loan-progress-area {
+  padding: 17px 0;
+}
+
+.mg-loan-progress-label {
+  color: var(--mg-muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.mg-loan-progress-label strong {
+  color: var(--mg-green);
+}
+
+.mg-loan-progress-track,
+.mg-loan-large-progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #edf1eb;
+}
+
+.mg-loan-progress-track > div,
+.mg-loan-large-progress-fill {
+  height: 100%;
+  background: var(--mg-green);
+  border-radius: inherit;
+}
+
+.mg-loan-card-bottom {
+  border-top: 1px solid var(--mg-border);
+  padding-top: 14px;
+  font-size: 11px;
+  color: var(--mg-muted);
+}
+
+.mg-loan-card-bottom > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mg-loan-view {
+  color: var(--mg-green);
+  font-weight: 600;
+}
+
+.mg-loan-empty,
+.mg-loan-no-payments {
+  text-align: center;
+  padding: 45px 20px;
+  color: var(--mg-muted);
+}
+
+.mg-loan-empty h3,
+.mg-loan-empty h2 {
+  color: var(--mg-text);
+  margin: 12px 0 7px;
+}
+
+.mg-loan-empty a {
+  display: inline-block;
+  margin-top: 15px;
+  color: var(--mg-green);
+}
+
+/* Loan details */
+
+.mg-loan-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mg-green);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 23px;
+}
+
+.mg-loan-detail-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.mg-loan-detail-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--mg-green);
+  color: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin: 25px 0 18px;
+}
+
+.mg-loan-detail-hero span,
+.mg-loan-detail-hero p {
+  color: #d4e4d9;
+  font-size: 12px;
+}
+
+.mg-loan-detail-hero h2 {
+  font-size: 32px;
+  margin: 10px 0;
+}
+
+.mg-loan-detail-hero-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,0.12);
+}
+
+.mg-loan-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.mg-loan-detail-stats > div {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  padding: 17px;
+}
+
+.mg-loan-detail-stats span,
+.mg-loan-detail-information span {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 11px;
+  margin-bottom: 9px;
+}
+
+.mg-loan-detail-stats strong {
+  color: var(--mg-text);
+  font-size: 14px;
+}
+
+.mg-loan-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.mg-loan-detail-panel {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 15px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.mg-loan-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--mg-green);
+  margin-bottom: 25px;
+}
+
+.mg-loan-panel-heading h2 {
+  font-size: 15px;
+  color: var(--mg-text);
+  margin: 0 0 6px;
+}
+
+.mg-loan-panel-heading p {
+  color: var(--mg-muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.mg-loan-large-progress {
+  height: 10px;
+  margin: 20px 0 12px;
+}
+
+.mg-loan-detail-information {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  border-top: 1px solid var(--mg-border);
+  margin-top: 25px;
+  padding-top: 20px;
+}
+
+.mg-loan-detail-information strong {
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-loan-repayment-list {
+  display: grid;
+}
+
+.mg-loan-repayment-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-loan-repayment-icon {
+  color: var(--mg-green);
+}
+
+.mg-loan-repayment-info {
+  flex: 1;
+}
+
+.mg-loan-repayment-info strong,
+.mg-loan-repayment-info span {
+  display: block;
+}
+
+.mg-loan-repayment-info strong {
+  color: var(--mg-text);
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.mg-loan-repayment-info span {
+  color: var(--mg-muted);
+  font-size: 10px;
+}
+
+.mg-loan-payment-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  border-radius: 12px;
+  padding: 17px;
+  margin-top: 18px;
+}
+
+.mg-loan-payment-notice strong {
+  font-size: 13px;
+}
+
+.mg-loan-payment-notice p {
+  font-size: 11px;
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .mg-loan-detail-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mg-loan-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .mg-loan-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .mg-loan-summary-card {
+    padding: 17px;
+  }
+
+  .mg-loan-summary-card h2 {
+    font-size: 21px;
+  }
+
+  .mg-loans-section {
+    padding: 15px;
+  }
+
+  .mg-loans-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-loans-search,
+  .mg-loans-search input {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .mg-loan-card {
+    padding: 14px;
+  }
+
+  .mg-loan-card-top {
+    flex-wrap: wrap;
+  }
+
+  .mg-loan-card-amounts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mg-loan-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-loan-detail-hero {
+    padding: 21px;
+  }
+
+  .mg-loan-detail-hero h2 {
+    font-size: 25px;
+  }
+
+  .mg-loan-detail-hero-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .mg-loan-detail-panel {
+    padding: 17px;
+  }
+
+  .mg-loan-detail-information {
+    gap: 17px 10px;
+  }
+
+  .mg-loans-apply-button {
+    margin-top: 15px;
+  }
+}
