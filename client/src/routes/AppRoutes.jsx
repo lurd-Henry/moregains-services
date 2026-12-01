@@ -36,6 +36,7 @@ import AgentSettings from "../pages/agent/Settings";
 import Verifications from "../pages/agent/Verifications";
 import AdminCustomers from "../pages/admin/Customers";
 import Agents from "../pages/admin/Agents";
+import Districts from "../pages/admin/Districts";
 
 
 function AppRoutes() {
@@ -77,6 +78,7 @@ function AppRoutes() {
       <Route path="/agent/verifications" element={<Verifications/>} />
       <Route path="/admin/customers" element={<AdminCustomers/>} />
       <Route path="/admin/agents" element={<Agents/>} />
+      <Route path="/admin/districts" element={<Districts/>} />
       
     </Routes>
   );
