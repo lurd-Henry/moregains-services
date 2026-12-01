@@ -6,7 +6,7 @@ const rateLimit = require("express-rate-limit");
 const corsOptions = require("./config/corsOptions");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
-
+const healthRoutes = require("./routes/healthRoutes");
 const app = express();
 
 // Security headers
