@@ -30,7 +30,7 @@ import Recommendations from "../pages/agent/Recommendations";
 import NewRecommendation from "../pages/agent/NewRecommendation";
 import RecommendationDetails from "../pages/agent/RecommendationDetails";
 import AgentProfile from "../pages/agent/AgentProfile";
-import Reports from "../page/agent/Reports";
+import Reports from "../pages/agent/Reports";
 
 function AppRoutes() {
   return (
