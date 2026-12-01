@@ -43,6 +43,8 @@ import Disbursements from "../pages/admin/Disbursements";
 import AdminRepayments from "../pages/admin/Repayments";
 import AdminReports from "../pages/admin/Reports";
 import AuditLogs from "../pages/admin/AuditLogs";
+import AdminProfile from "../pages/admin/AdminProfile";
+import AdminSettings from "../pages/admin/AdminSettings";
 
 
 function AppRoutes() {
@@ -91,6 +93,8 @@ function AppRoutes() {
       <Route path="/admin/repayments" element={<AdminRepayments/>} />
       <Route path="/admin/reports" element={<AdminReports/>} />
       <Route path="/admin/audit-logs" element={<AuditLogs/>} />
+      <Route path="/admin/profile" element={<AdminProfile/>} />
+      <Route path="/admin/settings" element={<AdminSettings/>} />
       
     </Routes>
   );
