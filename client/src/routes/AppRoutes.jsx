@@ -20,6 +20,9 @@ import Support from "../pages/customer/Support";
 import SupportTicket from "../pages/customer/SupportTicket";
 import Customers from "../pages/agent/Customers";
 import CustomerDetails from "../pages/agent/CustomerDetails";
+import Visits from "../pages/agent/Visits";
+import NewVisit from "../pages/agent/NewVisit";
+import VisitDetails from "../pages/agent/VisitDetails";
 
 function AppRoutes() {
   return (
@@ -44,6 +47,9 @@ function AppRoutes() {
       <Route path="/dashboard/support/:id" element={<SupportTicket />} />
       <Route path="/agent/customers" element={<Customers />} />
       <Route path="/agent/customers/:id" element={<CustomerDetails />} />
+      <Route path="/agent/visits" element={<Visits />} />
+      <Route path="/agent/visits/new" element={<NewVisit />} />
+      <Route path="/agent/visits/:id" element="{<VisitDetails />} />
     </Routes>
   );
 }
