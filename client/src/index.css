@@ -16856,3 +16856,280 @@ margin-bottom: 30px;
     padding: 19px;
   }
 }
+/* =========================================
+   ADMIN REPORTS & ANALYTICS
+========================================= */
+
+.mg-admin-reports {
+  width: 100%;
+  color: var(--mg-text);
+}
+
+.mg-admin-reports-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.mg-admin-reports-header h1 {
+  margin: 8px 0;
+  font-size: 30px;
+}
+
+.mg-admin-reports-header p {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 13px;
+}
+
+.mg-report-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mg-report-actions select,
+.mg-report-actions button {
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid var(--mg-border);
+  border-radius: 9px;
+  background: white;
+  color: var(--mg-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-report-actions button {
+  background: var(--mg-green);
+  color: white;
+  border-color: var(--mg-green);
+}
+
+.mg-report-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px 19px;
+  margin-bottom: 30px;
+  border: 1px solid #e6e7d2;
+  border-radius: 11px;
+  background: #fbf9ec;
+}
+
+.mg-report-notice strong {
+  font-size: 13px;
+  color: #786a35;
+}
+
+.mg-report-notice span {
+  color: #837b5b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mg-report-section-title {
+  margin: 30px 0 15px;
+}
+
+.mg-report-section-title h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.mg-report-section-title p {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-report-financial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.mg-report-card {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 21px;
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 13px;
+}
+
+.mg-report-card span {
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-report-card strong {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.mg-report-card small {
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-report-card.dark {
+  background: var(--mg-green);
+  border-color: var(--mg-green);
+  color: white;
+}
+
+.mg-report-card.dark span,
+.mg-report-card.dark small {
+  color: #d6e7d9;
+}
+
+.mg-report-loan-grid,
+.mg-report-repayment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.mg-report-loan-grid > div,
+.mg-report-repayment-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+}
+
+.mg-report-loan-grid span,
+.mg-report-repayment-grid span {
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-report-loan-grid strong,
+.mg-report-repayment-grid strong {
+  font-size: 25px;
+}
+
+.mg-report-district-card {
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 13px;
+  overflow: hidden;
+}
+
+.mg-report-district-table-wrap {
+  overflow-x: auto;
+}
+
+.mg-report-district-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.mg-report-district-table th {
+  padding: 15px;
+  background: #f8faf7;
+  text-align: left;
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-report-district-table td {
+  padding: 16px 15px;
+  border-top: 1px solid #edf0eb;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mg-report-district-table td strong {
+  color: var(--mg-text);
+}
+
+.mg-report-agent-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.mg-report-agent-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 21px;
+  background: white;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+}
+
+.mg-report-agent-summary span {
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-report-agent-summary strong {
+  font-size: 25px;
+}
+
+.mg-report-agent-summary small {
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 1000px) {
+  .mg-report-financial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mg-report-loan-grid,
+  .mg-report-repayment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mg-admin-reports-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-admin-reports-header h1 {
+    font-size: 25px;
+  }
+
+  .mg-report-actions {
+    width: 100%;
+  }
+
+  .mg-report-actions select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .mg-report-financial-grid,
+  .mg-report-loan-grid,
+  .mg-report-repayment-grid {
+    gap: 10px;
+  }
+
+  .mg-report-card,
+  .mg-report-loan-grid > div,
+  .mg-report-repayment-grid > div {
+    padding: 15px;
+  }
+
+  .mg-report-card strong {
+    font-size: 18px;
+  }
+
+  .mg-report-agent-summary {
+    grid-template-columns: 1fr;
+  }
+}
