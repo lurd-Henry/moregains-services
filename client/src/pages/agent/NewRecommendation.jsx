@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import DashboardLayout from "../../layouts/DashboardLayout.jsx";
 import {
   initialRecommendations,
@@ -12,9 +16,15 @@ const STORAGE_KEY = "moregains_agent_recommendations";
 
 function NewRecommendation() {
   const navigate = useNavigate();
+const [searchParams] = useSearchParams();
 
+const preselectedAssessment =
+  searchParams.get("assessment");
+  
   const [assessments, setAssessments] = useState([]);
-  const [assessmentId, setAssessmentId] = useState("");
+  const [assessmentId, setAssessmentId] = useState(
+  preselectedAssessment || ""
+);
   const [decision, setDecision] = useState("Recommended");
   const [recommendedAmount, setRecommendedAmount] = useState("");
   const [conditions, setConditions] = useState("");
