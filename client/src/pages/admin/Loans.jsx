@@ -31,7 +31,7 @@ const statusClass = (status) => {
   return "pending";
 };
 
-export default function Loans() {
+export default function AdminLoans() {
   const [loans, setLoans] = useState(getLoans);
 
   const [search, setSearch] = useState("");
