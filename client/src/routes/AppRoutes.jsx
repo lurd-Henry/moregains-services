@@ -23,9 +23,9 @@ import CustomerDetails from "../pages/agent/CustomerDetails";
 import Visits from "../pages/agent/Visits";
 import NewVisit from "../pages/agent/NewVisit";
 import VisitDetails from "../pages/agent/VisitDetails";
-import Assessments from "../page/agent/Assessments";
-import NewAssessment from "../page/agent/NewAssessment";
-import AssessmentDetails from "../page/agent/AssessmentDetails";
+import Assessments from "../pages/agent/Assessments";
+import NewAssessment from "../pages/agent/NewAssessment";
+import AssessmentDetails from "../pages/agent/AssessmentDetails";
 
 function AppRoutes() {
   return (
