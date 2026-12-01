@@ -14056,3 +14056,618 @@ margin-bottom: 30px;
     width: 100%;
   }
 }
+/* =========================================
+   ADMIN DISTRICT MANAGEMENT
+========================================= */
+
+.mg-admin-districts {
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 40px;
+}
+
+.mg-admin-districts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.mg-admin-districts-eyebrow {
+  display: block;
+  color: #829087;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 9px;
+}
+
+.mg-admin-districts-header h1 {
+  color: var(--mg-text);
+  font-size: 27px;
+  margin: 0 0 7px;
+}
+
+.mg-admin-districts-header p {
+  color: var(--mg-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.mg-admin-districts-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mg-admin-districts-header-actions button {
+  border: none;
+  border-radius: 9px;
+  padding: 12px 17px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-admin-districts-export {
+  color: var(--mg-text);
+  background: #fff;
+  border: 1px solid var(--mg-border) !important;
+}
+
+.mg-admin-districts-create {
+  background: var(--mg-green);
+  color: #fff;
+}
+
+.mg-admin-districts-create:hover {
+  background: var(--mg-green-dark);
+}
+
+.mg-admin-districts-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.mg-admin-district-stat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #fff;
+  border: 1px solid var(--mg-border);
+  border-radius: 13px;
+  padding: 19px;
+  min-width: 0;
+}
+
+.mg-admin-district-stat-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 20px;
+}
+
+.mg-admin-district-stat span,
+.mg-admin-district-stat small {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+.mg-admin-district-stat strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 23px;
+  margin: 4px 0;
+}
+
+.mg-admin-districts-panel {
+  background: #fff;
+  border: 1px solid var(--mg-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.mg-admin-districts-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-admin-districts-panel-heading h2 {
+  color: var(--mg-text);
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.mg-admin-districts-panel-heading p {
+  color: var(--mg-muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+.mg-admin-districts-count {
+  background: var(--mg-sage);
+  color: var(--mg-green);
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mg-admin-districts-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 22px;
+}
+
+.mg-admin-districts-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  max-width: 420px;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  padding: 0 12px;
+  color: var(--mg-muted);
+}
+
+.mg-admin-districts-search input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-admin-districts-toolbar select {
+  min-width: 140px;
+  padding: 0 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  color: var(--mg-text);
+  background: #fff;
+  outline: none;
+  font-size: 12px;
+}
+
+.mg-admin-districts-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mg-admin-districts-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.mg-admin-districts-table th {
+  padding: 13px 17px;
+  text-align: left;
+  background: #f8faf7;
+  color: #849087;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.mg-admin-districts-table td {
+  padding: 16px 17px;
+  border-bottom: 1px solid #edf0eb;
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-admin-district-name {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.mg-admin-district-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mg-admin-district-name strong,
+.mg-admin-district-name span,
+.mg-admin-district-supervisor strong,
+.mg-admin-district-supervisor span {
+  display: block;
+}
+
+.mg-admin-district-name strong,
+.mg-admin-district-supervisor strong {
+  color: var(--mg-text);
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.mg-admin-district-name span,
+.mg-admin-district-supervisor span {
+  color: var(--mg-muted);
+  font-size: 10px;
+}
+
+.mg-admin-district-status {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mg-admin-district-status.active {
+  background: #e8f5ed;
+  color: #25804a;
+}
+
+.mg-admin-district-status.inactive {
+  background: #f1f1f1;
+  color: #777;
+}
+
+.mg-admin-district-action {
+  padding: 7px 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--mg-green);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-admin-district-action:hover {
+  background: var(--mg-green-light);
+}
+
+.mg-admin-districts-empty {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.mg-admin-districts-empty > div {
+  font-size: 30px;
+  color: var(--mg-green);
+}
+
+.mg-admin-districts-empty h3 {
+  color: var(--mg-text);
+  font-size: 15px;
+}
+
+.mg-admin-districts-empty p {
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-admin-districts-table-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 22px;
+  color: var(--mg-muted);
+  font-size: 11px;
+}
+
+/* Modal */
+
+.mg-admin-district-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: rgba(12, 30, 23, .55);
+  overflow-y: auto;
+}
+
+.mg-admin-district-modal {
+  width: 100%;
+  max-width: 590px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .18);
+}
+
+.mg-admin-district-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.mg-admin-district-modal-header span {
+  color: #849087;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mg-admin-district-modal-header h2 {
+  color: var(--mg-text);
+  font-size: 21px;
+  margin: 7px 0 5px;
+}
+
+.mg-admin-district-modal-header p {
+  color: var(--mg-muted);
+  font-size: 11px;
+  margin: 0;
+}
+
+.mg-admin-district-modal-header > button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #f2f5f1;
+  color: var(--mg-text);
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.mg-admin-district-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.mg-admin-district-detail-grid > div {
+  padding: 13px;
+  border: 1px solid var(--mg-border);
+  border-radius: 9px;
+  min-width: 0;
+}
+
+.mg-admin-district-detail-grid span {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.mg-admin-district-detail-grid strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mg-admin-district-detail-grid .mg-admin-district-detail-full {
+  grid-column: 1 / -1;
+}
+
+.mg-admin-district-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+.mg-admin-district-modal-actions button {
+  flex: 1;
+  min-height: 42px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-admin-district-edit {
+  background: var(--mg-green);
+  color: #fff;
+}
+
+.mg-admin-district-deactivate {
+  background: #fff0ed;
+  color: #c34c3b;
+}
+
+.mg-admin-district-activate {
+  background: #e8f5ed;
+  color: #25804a;
+}
+
+/* Form */
+
+.mg-admin-district-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mg-admin-district-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--mg-text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mg-admin-district-form-grid input,
+.mg-admin-district-form-grid select {
+  width: 100%;
+  height: 43px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: var(--mg-text);
+  font-size: 12px;
+}
+
+.mg-admin-district-form-grid input:focus,
+.mg-admin-district-form-grid select:focus {
+  border-color: var(--mg-green);
+}
+
+.mg-admin-district-form-full {
+  grid-column: 1 / -1;
+}
+
+.mg-admin-district-form-error {
+  margin-top: 15px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #fff0ed;
+  color: #b74335;
+  font-size: 11px;
+}
+
+.mg-admin-district-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.mg-admin-district-form-actions button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-admin-district-cancel {
+  background: #f1f4ef;
+  color: var(--mg-text);
+}
+
+.mg-admin-district-save {
+  background: var(--mg-green);
+  color: #fff;
+}
+
+/* Responsive */
+
+@media (max-width: 1050px) {
+  .mg-admin-districts-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .mg-admin-districts-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-admin-districts-header-actions {
+    width: 100%;
+  }
+
+  .mg-admin-districts-header-actions button {
+    flex: 1;
+  }
+
+  .mg-admin-districts-stats {
+    gap: 10px;
+  }
+
+  .mg-admin-district-stat {
+    padding: 13px 10px;
+    gap: 9px;
+  }
+
+  .mg-admin-district-stat-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+
+  .mg-admin-district-stat strong {
+    font-size: 19px;
+  }
+
+  .mg-admin-district-stat span {
+    font-size: 10px;
+  }
+
+  .mg-admin-district-stat small {
+    font-size: 9px;
+  }
+
+  .mg-admin-districts-toolbar {
+    flex-direction: column;
+    padding: 14px;
+  }
+
+  .mg-admin-districts-search {
+    max-width: none;
+  }
+
+  .mg-admin-districts-toolbar select {
+    height: 40px;
+  }
+
+  .mg-admin-districts-panel-heading {
+    padding: 17px 14px;
+  }
+
+  .mg-admin-districts-table th,
+  .mg-admin-districts-table td {
+    padding: 13px 12px;
+  }
+
+  .mg-admin-district-modal {
+    padding: 19px;
+  }
+
+  .mg-admin-district-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-admin-district-form-full {
+    grid-column: auto;
+  }
+
+  .mg-admin-district-modal-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 380px) {
+  .mg-admin-district-stat {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-admin-districts-header h1 {
+    font-size: 23px;
+  }
+}
