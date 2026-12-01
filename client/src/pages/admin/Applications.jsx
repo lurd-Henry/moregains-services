@@ -58,7 +58,7 @@ const statusClass = (status) => {
   return "pending";
 };
 
-export default function Applications() {
+export default function AdminApplications() {
   const [applications, setApplications] = useState(getApplications);
 
   const [search, setSearch] = useState("");
