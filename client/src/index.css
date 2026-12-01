@@ -13151,24 +13151,43 @@ margin-bottom: 30px;
     flex: 1;
   }
 }
-/* Sidebar navigation: independent vertical scrolling */
-.mg-sidebar-nav {
+/* =================================
+   DASHBOARD SIDEBAR SCROLL
+================================= */
+
+.mg-sidebar-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  min-height: 0;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+
   scrollbar-width: thin;
   scrollbar-color: #b9c9bd transparent;
 }
 
-.mg-sidebar-nav::-webkit-scrollbar {
+.mg-sidebar-scroll::-webkit-scrollbar {
   width: 4px;
 }
 
-.mg-sidebar-nav::-webkit-scrollbar-track {
+.mg-sidebar-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.mg-sidebar-nav::-webkit-scrollbar-thumb {
+.mg-sidebar-scroll::-webkit-scrollbar-thumb {
   background: #b9c9bd;
   border-radius: 10px;
+}
+
+.mg-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #789181;
+}
+
+/* Prevent navigation sections from shrinking */
+.mg-sidebar-scroll .mg-sidebar-section {
+  flex-shrink: 0;
 }
