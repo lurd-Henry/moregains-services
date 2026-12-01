@@ -49,7 +49,7 @@ function AppRoutes() {
       <Route path="/agent/customers/:id" element={<CustomerDetails />} />
       <Route path="/agent/visits" element={<Visits />} />
       <Route path="/agent/visits/new" element={<NewVisit />} />
-      <Route path="/agent/visits/:id" element="{<VisitDetails />} />
+      <Route path="/agent/visits/:id" element={<VisitDetails />} />
     </Routes>
   );
 }
