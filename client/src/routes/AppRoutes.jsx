@@ -26,6 +26,9 @@ import VisitDetails from "../pages/agent/VisitDetails";
 import Assessments from "../pages/agent/Assessments";
 import NewAssessment from "../pages/agent/NewAssessment";
 import AssessmentDetails from "../pages/agent/AssessmentDetails";
+import Recommendations from "../pages/agent/Recommendations";
+import NewRecommendation from "../pages/agent/NewRecommendation";
+import RecommendationDetails from "../pages/agent/RecommendationDetails";
 
 function AppRoutes() {
   return (
@@ -56,6 +59,9 @@ function AppRoutes() {
       <Route path="/agent/assessments" element={<Assessments />} />
       <Route path="/agent/assessments/new" element={<NewAssessment />} />
       <Route path="/agent/assessments/:id" element={<AssessmentDetails />} />
+      <Route path="/agent/recommendations" element={<Recommendations/>} />
+      <Route path="/agent/recommendation/new" element={<NewRecommendation/>} />
+      <Route path="/agent/recommendation/:id" element={<RecommendationDetails/>} />
     </Routes>
   );
 }
