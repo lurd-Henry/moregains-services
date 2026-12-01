@@ -2674,14 +2674,12 @@ margin-bottom: 30px;
 .mg-sidebar {
   width: 255px;
   min-width: 255px;
-  background: var(--mg-white);
-  border-right: 1px solid var(--mg-border);
-  padding: 28px 18px;
-  display: flex;
-  flex-direction: column;
   position: fixed;
   inset: 0 auto 0 0;
-  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 .mg-dashboard-brand {
@@ -2730,9 +2728,17 @@ margin-bottom: 30px;
 }
 
 .mg-sidebar-nav {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
   margin-top: 17px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #b9c9bd transparent;
 }
 
 .mg-sidebar-link {
@@ -13150,4 +13156,26 @@ margin-bottom: 30px;
   .mg-agent-verification-modal-footer button {
     flex: 1;
   }
+}
+/* Sidebar scrolling */
+.mg-sidebar-nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mg-sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mg-sidebar-nav::-webkit-scrollbar-thumb {
+  background: #b9c9bd;
+  border-radius: 20px;
+}
+
+.mg-sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: #789181;
+}
+
+/* Keep sidebar bottom actions visible */
+.mg-sidebar-bottom {
+  flex-shrink: 0;
 }
