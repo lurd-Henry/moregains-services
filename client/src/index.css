@@ -11051,3 +11051,449 @@ margin-bottom: 30px;
     justify-content: center;
   }
 }
+/* =========================================
+   AGENT REPORTS
+========================================= */
+
+.mg-agent-report-period {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mg-agent-report-period label {
+  color: var(--mg-muted);
+  font-size: 0.76rem;
+}
+
+.mg-agent-report-period select {
+  border: 1px solid var(--mg-border);
+  background: var(--mg-white);
+  color: var(--mg-text);
+  border-radius: 11px;
+  padding: 10px 13px;
+  font: inherit;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.mg-agent-report-period select:focus {
+  border-color: var(--mg-green);
+}
+
+.mg-agent-report-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 25px;
+  align-items: center;
+  background: var(--mg-green);
+  color: var(--mg-white);
+  border-radius: 22px;
+  padding: 27px;
+  margin-bottom: 22px;
+}
+
+.mg-agent-report-hero h2 {
+  margin: 6px 0 8px;
+  font-size: 1.4rem;
+}
+
+.mg-agent-report-hero p {
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 570px;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.mg-agent-report-hero .mg-eyebrow {
+  color: var(--mg-lime);
+}
+
+.mg-agent-report-hero-stat {
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mg-agent-report-hero-stat span {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.74rem;
+}
+
+.mg-agent-report-hero-stat strong {
+  font-size: 2rem;
+}
+
+.mg-agent-report-hero-stat small {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.7rem;
+}
+
+.mg-agent-report-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.mg-agent-report-stat-card {
+  background: var(--mg-white);
+  border: 1px solid var(--mg-border);
+  border-radius: 17px;
+  padding: 17px;
+  min-width: 0;
+}
+
+.mg-agent-report-stat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--mg-sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 0.9rem;
+}
+
+.mg-agent-report-stat-card span {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+}
+
+.mg-agent-report-stat-card strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 1.45rem;
+  margin: 4px 0;
+}
+
+.mg-agent-report-stat-card small {
+  color: var(--mg-muted);
+  font-size: 0.66rem;
+  line-height: 1.4;
+}
+
+.mg-agent-report-main-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.mg-agent-report-card {
+  background: var(--mg-white);
+  border: 1px solid var(--mg-border);
+  border-radius: 20px;
+  padding: 23px;
+  margin-bottom: 18px;
+}
+
+.mg-agent-report-main-grid .mg-agent-report-card {
+  margin-bottom: 0;
+}
+
+.mg-agent-report-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.mg-agent-report-card-heading h2 {
+  color: var(--mg-text);
+  font-size: 1.08rem;
+  margin: 5px 0 0;
+}
+
+.mg-agent-report-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.mg-agent-report-progress-item > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.mg-agent-report-progress-item span {
+  color: var(--mg-muted);
+  font-size: 0.78rem;
+}
+
+.mg-agent-report-progress-item strong {
+  color: var(--mg-text);
+  font-size: 0.78rem;
+}
+
+.mg-agent-report-progress-track {
+  height: 8px;
+  background: var(--mg-sage);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mg-agent-report-progress-track div {
+  height: 100%;
+  background: var(--mg-green);
+  border-radius: inherit;
+  min-width: 3px;
+}
+
+.mg-agent-report-rates {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mg-agent-report-rates > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.mg-agent-report-rate-circle {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  border-radius: 50%;
+  background: var(--mg-sage);
+  border: 5px solid var(--mg-green-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-agent-report-rate-circle span {
+  color: var(--mg-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mg-agent-report-rates strong {
+  color: var(--mg-text);
+  font-size: 0.82rem;
+}
+
+.mg-agent-report-rates p {
+  color: var(--mg-muted);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  margin: 4px 0 0;
+}
+
+.mg-agent-report-outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mg-agent-report-outcome {
+  border-radius: 15px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mg-agent-report-outcome span {
+  font-size: 0.75rem;
+}
+
+.mg-agent-report-outcome strong {
+  font-size: 1.5rem;
+}
+
+.mg-agent-report-outcome.recommended {
+  background: #e8f5ec;
+  color: #23703b;
+}
+
+.mg-agent-report-outcome.pending {
+  background: #fff4df;
+  color: #946219;
+}
+
+.mg-agent-report-outcome.rejected {
+  background: #fdeaea;
+  color: #a83d3d;
+}
+
+.mg-agent-report-workload {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.mg-agent-report-workload > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--mg-sage);
+}
+
+.mg-agent-report-workload span {
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+}
+
+.mg-agent-report-workload strong {
+  color: var(--mg-text);
+  font-size: 1rem;
+}
+
+.mg-agent-report-activity {
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-agent-report-activity > div {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 13px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-agent-report-activity > div:first-child {
+  padding-top: 0;
+}
+
+.mg-agent-report-activity > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.mg-agent-report-activity-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--mg-green);
+}
+
+.mg-agent-report-activity strong {
+  color: var(--mg-text);
+  font-size: 0.82rem;
+}
+
+.mg-agent-report-activity p {
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+  margin: 4px 0 0;
+}
+
+.mg-agent-report-activity time {
+  color: var(--mg-muted);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.mg-agent-report-disclaimer {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  background: var(--mg-sage);
+  border: 1px solid var(--mg-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.mg-agent-report-disclaimer strong {
+  color: var(--mg-text);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .mg-agent-report-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mg-agent-report-hero {
+    grid-template-columns: 1fr 220px;
+  }
+}
+
+@media (max-width: 850px) {
+  .mg-agent-report-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-agent-report-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mg-agent-report-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .mg-agent-report-period {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .mg-agent-report-period select {
+    width: 100%;
+  }
+
+  .mg-agent-report-stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mg-agent-report-stat-card {
+    padding: 14px;
+  }
+
+  .mg-agent-report-hero {
+    padding: 20px;
+  }
+
+  .mg-agent-report-hero h2 {
+    font-size: 1.2rem;
+  }
+
+  .mg-agent-report-card {
+    padding: 18px;
+  }
+
+  .mg-agent-report-outcomes {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-agent-report-workload {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-agent-report-activity > div {
+    grid-template-columns: 10px minmax(0, 1fr);
+  }
+
+  .mg-agent-report-activity time {
+    grid-column: 2;
+    margin-top: -7px;
+  }
+
+  .mg-agent-report-disclaimer {
+    flex-direction: column;
+  }
+}
