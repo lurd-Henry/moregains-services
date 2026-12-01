@@ -221,7 +221,7 @@ function DashboardLayout({
           <strong>Need assistance?</strong>
           <p>Our support team is here to help you.</p>
 
-          <Link to="/contact">Contact support</Link>
+          <Link to="/dashboard/support">Contact support</Link>
         </div>
 
         <div className="mg-sidebar-bottom">
