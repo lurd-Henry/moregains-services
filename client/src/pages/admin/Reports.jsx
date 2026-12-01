@@ -25,7 +25,7 @@ const currency = (amount) =>
 const percentage = (value, total) =>
   total ? Math.round((value / total) * 100) : 0;
 
-function Reports() {
+function AdminReports() {
   const [period, setPeriod] = useState("all");
 
   const [loans] = useState(() =>
@@ -396,4 +396,4 @@ function Reports() {
   );
 }
 
-export default Reports;
+export default AdminReports;
