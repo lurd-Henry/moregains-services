@@ -17598,3 +17598,370 @@ margin-bottom: 30px;
     grid-column: auto;
   }
 }
+/* =========================================
+   ADMIN PROFILE & SETTINGS
+========================================= */
+
+.mg-admin-account-page {
+  width: 100%;
+  color: var(--mg-text);
+}
+
+.mg-admin-account-header {
+  margin-bottom: 24px;
+}
+
+.mg-admin-account-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #78917f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.mg-admin-account-header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.mg-admin-account-header p {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mg-admin-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  margin-bottom: 22px;
+  border: 1px solid var(--mg-border);
+  border-radius: 14px;
+  background: white;
+}
+
+.mg-admin-profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--mg-green);
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.mg-admin-profile-hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.mg-admin-profile-hero-info h2 {
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+
+.mg-admin-profile-hero-info p {
+  margin: 0 0 9px;
+  color: var(--mg-muted);
+  font-size: 12px;
+}
+
+.mg-admin-profile-hero-info > span {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #eaf3eb;
+  color: #34764a;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mg-admin-profile-employee {
+  text-align: right;
+}
+
+.mg-admin-profile-employee small,
+.mg-admin-profile-employee strong {
+  display: block;
+}
+
+.mg-admin-profile-employee small {
+  margin-bottom: 7px;
+  color: var(--mg-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mg-admin-profile-employee strong {
+  font-size: 13px;
+}
+
+.mg-admin-account-card {
+  padding: 22px;
+  margin-bottom: 20px;
+  border: 1px solid var(--mg-border);
+  border-radius: 13px;
+  background: white;
+}
+
+.mg-admin-account-card-heading {
+  margin-bottom: 21px;
+}
+
+.mg-admin-account-card-heading h2 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.mg-admin-account-card-heading p {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.mg-admin-account-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mg-admin-account-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #526258;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mg-admin-account-form-grid input,
+.mg-admin-account-form-grid textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--mg-border);
+  border-radius: 8px;
+  outline: none;
+  background: white;
+  color: var(--mg-text);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.mg-admin-account-form-grid input:focus,
+.mg-admin-account-form-grid textarea:focus {
+  border-color: var(--mg-green);
+}
+
+.mg-admin-account-form-grid input:disabled {
+  background: #f4f6f3;
+  color: #758078;
+  cursor: not-allowed;
+}
+
+.mg-admin-account-form-grid textarea {
+  resize: vertical;
+}
+
+.mg-admin-account-full {
+  grid-column: 1 / -1;
+}
+
+.mg-admin-account-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  margin-top: 20px;
+  border-radius: 9px;
+  background: #f3f7f1;
+}
+
+.mg-admin-account-info > span {
+  font-size: 17px;
+}
+
+.mg-admin-account-info p {
+  margin: 0;
+  color: #657469;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.mg-admin-account-success {
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  border: 1px solid #d1ead7;
+  border-radius: 8px;
+  background: #edf8ef;
+  color: #287440;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mg-admin-account-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.mg-admin-account-actions button {
+  min-height: 43px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--mg-green);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mg-admin-account-actions .mg-admin-settings-reset {
+  border: 1px solid var(--mg-border);
+  background: white;
+  color: var(--mg-text);
+}
+
+.mg-admin-setting-row,
+.mg-admin-setting-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 17px 0;
+  border-top: 1px solid #edf0ec;
+}
+
+.mg-admin-setting-row > div,
+.mg-admin-setting-select-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.mg-admin-setting-row strong,
+.mg-admin-setting-select-row strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.mg-admin-setting-row p,
+.mg-admin-setting-select-row p {
+  margin: 0;
+  color: var(--mg-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mg-admin-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 43px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 30px;
+  background: #d9dfd9;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mg-admin-toggle span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s ease;
+}
+
+.mg-admin-toggle.active {
+  background: var(--mg-green);
+}
+
+.mg-admin-toggle.active span {
+  transform: translateX(19px);
+}
+
+.mg-admin-setting-select-row select {
+  min-width: 135px;
+  height: 39px;
+  padding: 0 10px;
+  border: 1px solid var(--mg-border);
+  border-radius: 7px;
+  background: white;
+  color: var(--mg-text);
+  font-size: 12px;
+  outline: none;
+}
+
+@media (max-width: 650px) {
+  .mg-admin-account-header h1 {
+    font-size: 26px;
+  }
+
+  .mg-admin-profile-hero {
+    flex-wrap: wrap;
+    padding: 17px;
+  }
+
+  .mg-admin-profile-avatar {
+    width: 55px;
+    height: 55px;
+    font-size: 19px;
+  }
+
+  .mg-admin-profile-employee {
+    width: 100%;
+    padding-top: 14px;
+    border-top: 1px solid var(--mg-border);
+    text-align: left;
+  }
+
+  .mg-admin-account-card {
+    padding: 17px;
+  }
+
+  .mg-admin-account-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-admin-account-full {
+    grid-column: auto;
+  }
+
+  .mg-admin-setting-row,
+  .mg-admin-setting-select-row {
+    gap: 12px;
+  }
+
+  .mg-admin-setting-select-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-admin-setting-select-row select {
+    width: 100%;
+  }
+
+  .mg-admin-account-actions {
+    flex-direction: column-reverse;
+  }
+
+  .mg-admin-account-actions button {
+    width: 100%;
+  }
+}
