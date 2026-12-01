@@ -23,6 +23,9 @@ import CustomerDetails from "../pages/agent/CustomerDetails";
 import Visits from "../pages/agent/Visits";
 import NewVisit from "../pages/agent/NewVisit";
 import VisitDetails from "../pages/agent/VisitDetails";
+import Assessments from "../page/agent/Assessments";
+import NewAssessment from "../page/agent/NewAssessment";
+import AssessmentDetails from "../page/agent/AssessmentDetails";
 
 function AppRoutes() {
   return (
@@ -50,6 +53,9 @@ function AppRoutes() {
       <Route path="/agent/visits" element={<Visits />} />
       <Route path="/agent/visits/new" element={<NewVisit />} />
       <Route path="/agent/visits/:id" element={<VisitDetails />} />
+      <Route path="/agent/assessments" element={<Assessments />} />
+      <Route path="/agent/assessments/new" element={<NewAssessments />} />
+      <Route path="/agent/assessments/:id" element={<AssessmentDetails />} />
     </Routes>
   );
 }
