@@ -87,6 +87,7 @@ function AppRoutes() {
       <Route path="/admin/applications" element={<AdminApplications/>} />
       <Route path="/admin/loans" element={<AdminLoans/>} />
       <Route path="/admin/disbursements" element={<Disbursements/>} />
+      <Route path="/admin/repayments" element={<AdminRepayments/>} />
       <Route path="/admin/reports" element={<AdminReports/>} />
       
     </Routes>
