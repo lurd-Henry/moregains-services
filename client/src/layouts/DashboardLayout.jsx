@@ -179,39 +179,40 @@ function DashboardLayout({
           </span>
         </Link>
 
-        {sections.map((section) => (
-          <div className="mg-sidebar-section" key={section.section}>
+        <div className="mg-sidebar-scroll">
+  {sections.map((section) => (
+    <div className="mg-sidebar-section" key={section.section}>
 
-            <span className="mg-sidebar-label">
-              {section.section}
-            </span>
+      <span className="mg-sidebar-label">
+        {section.section}
+      </span>
 
-            <nav className="mg-sidebar-nav">
-              {section.items.map((item) => {
-                const Icon = item.icon;
-                const active = isActive(item.path);
+      <nav className="mg-sidebar-nav">
+        {section.items.map((item) => {
+          const Icon = item.icon;
+          const active = isActive(item.path);
 
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className={`mg-sidebar-link ${active ? "active" : ""}`}
-                    onClick={() => setSidebarOpen(false)}
-                  >
-                    <Icon size={19} />
-                    <span>{item.label}</span>
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`mg-sidebar-link ${active ? "active" : ""}`}
+              onClick={() => setSidebarOpen(false)}
+            >
+              <Icon size={19} />
+              <span>{item.label}</span>
 
-                    {item.label === "Notifications" && (
-                      <span className="mg-notification-dot" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
+              {item.label === "Notifications" && (
+                <span className="mg-notification-dot" />
+              )}
+            </Link>
+          );
+        })}
+      </nav>
 
-          </div>
-        ))}
-
+    </div>
+  ))}
+</div>
         <div className="mg-sidebar-help">
           <div className="mg-help-icon">
             <HelpCircle size={20} />
