@@ -32,7 +32,7 @@ const statusClass = (status) => {
   return classes[status] || "muted";
 };
 
-function Repayments() {
+function AdminRepayments() {
   const [repayments, setRepayments] = useState(() =>
     readStorage(REPAYMENT_KEY, initialAdminRepayments)
   );
@@ -766,4 +766,4 @@ function Repayments() {
   );
 }
 
-export default Repayments;
+export default AdminRepayments;
