@@ -32,6 +32,7 @@ import RecommendationDetails from "../pages/agent/RecommendationDetails";
 import AgentProfile from "../pages/agent/AgentProfile";
 import Reports from "../pages/agent/Reports";
 import AgentNotifications from "../pages/agent/Notifications";
+import AgentSettings from "../pages/agent/Settings";
 
 function AppRoutes() {
   return (
@@ -68,6 +69,7 @@ function AppRoutes() {
       <Route path="/agent/profile" element={<AgentProfile/>} />
       <Route path="/agent/reports" element={<Reports/>} />
       <Route path="/agent/notifications" element={<AgentNotifications/>} />
+      <Route path="/agent/settings" element={<AgentSettings/>} />
       
     </Routes>
   );
