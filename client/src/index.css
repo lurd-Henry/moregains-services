@@ -7853,3 +7853,405 @@ margin-bottom: 30px;
     flex-direction: column;
   }
 }
+/* =========================================================
+   AGENT CUSTOMER MANAGEMENT
+========================================================= */
+
+.mg-agent-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.mg-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--mg-green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.mg-agent-page .mg-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.mg-agent-page .mg-page-heading h1 {
+  margin: 0;
+}
+
+.mg-agent-page .mg-page-heading p {
+  max-width: 680px;
+  margin-top: 8px;
+}
+
+.mg-agent-district-badge {
+  min-width: 170px;
+  padding: 14px 18px;
+  border: 1px solid var(--mg-border);
+  border-radius: 16px;
+  background: var(--mg-white);
+  box-shadow: 0 8px 24px rgba(18, 63, 50, 0.05);
+}
+
+.mg-agent-district-badge span {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 0.75rem;
+  margin-bottom: 4px;
+}
+
+.mg-agent-district-badge strong {
+  color: var(--mg-text);
+}
+
+.mg-agent-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mg-agent-stat-card {
+  padding: 20px;
+  border: 1px solid var(--mg-border);
+  border-radius: 18px;
+  background: var(--mg-white);
+  box-shadow: 0 8px 24px rgba(18, 63, 50, 0.04);
+}
+
+.mg-agent-stat-label {
+  display: block;
+  color: var(--mg-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.mg-agent-stat-card strong {
+  display: block;
+  color: var(--mg-green);
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.mg-agent-stat-note {
+  color: var(--mg-muted);
+  font-size: 0.76rem;
+}
+
+.mg-agent-card {
+  border: 1px solid var(--mg-border);
+  border-radius: 20px;
+  background: var(--mg-white);
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(18, 63, 50, 0.05);
+}
+
+.mg-agent-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid var(--mg-border);
+}
+
+.mg-agent-card-header h2 {
+  margin: 0;
+  color: var(--mg-text);
+  font-size: 1.15rem;
+}
+
+.mg-agent-card-header p {
+  margin: 5px 0 0;
+  color: var(--mg-muted);
+  font-size: 0.85rem;
+}
+
+.mg-agent-count {
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.mg-agent-filters {
+  display: flex;
+  gap: 12px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--mg-border);
+  background: var(--mg-sage);
+}
+
+.mg-agent-search {
+  position: relative;
+  flex: 1;
+}
+
+.mg-agent-search span {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: var(--mg-muted);
+  font-size: 1.1rem;
+}
+
+.mg-agent-search input,
+.mg-agent-filters select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--mg-border);
+  border-radius: 12px;
+  background: var(--mg-white);
+  color: var(--mg-text);
+  outline: none;
+  font: inherit;
+}
+
+.mg-agent-search input {
+  padding: 0 14px 0 40px;
+}
+
+.mg-agent-filters select {
+  width: 240px;
+  padding: 0 12px;
+}
+
+.mg-agent-search input:focus,
+.mg-agent-filters select:focus {
+  border-color: var(--mg-green);
+}
+
+.mg-agent-customer-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-agent-customer-row {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 0.9fr;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--mg-border);
+  transition: background 0.2s ease;
+}
+
+.mg-agent-customer-row:last-child {
+  border-bottom: 0;
+}
+
+.mg-agent-customer-row:hover {
+  background: #fbfdf9;
+}
+
+.mg-agent-customer-main {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.mg-agent-avatar {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mg-agent-customer-main h3 {
+  margin: 0 0 3px;
+  color: var(--mg-text);
+  font-size: 0.92rem;
+}
+
+.mg-agent-customer-main p {
+  margin: 4px 0 0;
+  color: var(--mg-muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mg-agent-customer-id {
+  color: var(--mg-muted);
+  font-size: 0.7rem;
+}
+
+.mg-agent-customer-business span,
+.mg-agent-customer-loan span {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--mg-muted);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mg-agent-customer-business strong,
+.mg-agent-customer-loan strong {
+  display: block;
+  color: var(--mg-text);
+  font-size: 0.82rem;
+}
+
+.mg-agent-customer-business small,
+.mg-agent-customer-loan small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mg-muted);
+  font-size: 0.72rem;
+}
+
+.mg-agent-customer-status {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.mg-agent-status {
+  display: inline-flex;
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.mg-agent-status-pending {
+  background: #fff4dc;
+  color: #9a6814;
+}
+
+.mg-agent-status-in-progress {
+  background: #e9f0ff;
+  color: #3b5fa7;
+}
+
+.mg-agent-status-verified {
+  background: #e6f5ea;
+  color: #287343;
+}
+
+.mg-agent-status-needs-review {
+  background: #fde9e7;
+  color: #a44439;
+}
+
+.mg-agent-view-button {
+  color: var(--mg-green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.mg-agent-view-button:hover {
+  text-decoration: underline;
+}
+
+.mg-agent-empty {
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.mg-agent-empty-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--mg-green-light);
+  color: var(--mg-green);
+  font-size: 1.3rem;
+}
+
+.mg-agent-empty h3 {
+  margin: 0;
+  color: var(--mg-text);
+}
+
+.mg-agent-empty p {
+  margin: 7px 0 0;
+  color: var(--mg-muted);
+  font-size: 0.84rem;
+}
+
+@media (max-width: 1050px) {
+  .mg-agent-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mg-agent-customer-row {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+
+  .mg-agent-customer-status {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 800px) {
+  .mg-agent-page .mg-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-agent-district-badge {
+    width: 100%;
+  }
+
+  .mg-agent-filters {
+    flex-direction: column;
+  }
+
+  .mg-agent-filters select {
+    width: 100%;
+  }
+
+  .mg-agent-customer-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mg-agent-customer-status {
+    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 560px) {
+  .mg-agent-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mg-agent-card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mg-agent-filters {
+    padding: 14px;
+  }
+
+  .mg-agent-customer-row {
+    padding: 18px 16px;
+  }
+}
