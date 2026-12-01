@@ -51,6 +51,7 @@ app.get("/api/health", (req, res) => {
 });
 
 // 404 handler
+app.use("/api/health", healthRoutes);
 app.use(notFound);
 
 // Central error handler
