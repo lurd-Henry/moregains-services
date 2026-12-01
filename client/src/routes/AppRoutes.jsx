@@ -19,6 +19,7 @@ import ApplyLoan from "../pages/customer/ApplyLoan";
 import Support from "../pages/customer/Support";
 import SupportTicket from "../pages/customer/SupportTicket";
 import Customers from "../pages/agent/Customers";
+import CustomerDetails from "../pages/agent/CustomerDetails";
 
 function AppRoutes() {
   return (
@@ -42,6 +43,7 @@ function AppRoutes() {
       <Route path="/dashboard/support" element={<Support />} />
       <Route path="/dashboard/support/:id" element={<SupportTicket />} />
       <Route path="/agent/customers" element={<Customers />} />
+      <Route path="/agent/customers/:id" element={<CustomerDetails /> />
     </Routes>
   );
 }
