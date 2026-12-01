@@ -29,7 +29,7 @@ import {
 
 const STORAGE_KEY = "moregains_admin_customers";
 
-function Customers() {
+function AdminCustomers() {
   const [customers, setCustomers] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -520,4 +520,4 @@ function Customers() {
   );
 }
 
-export default Customers;
+export default AdminCustomers;
