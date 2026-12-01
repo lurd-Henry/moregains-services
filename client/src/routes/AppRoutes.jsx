@@ -54,7 +54,7 @@ function AppRoutes() {
       <Route path="/agent/visits/new" element={<NewVisit />} />
       <Route path="/agent/visits/:id" element={<VisitDetails />} />
       <Route path="/agent/assessments" element={<Assessments />} />
-      <Route path="/agent/assessments/new" element={<NewAssessments />} />
+      <Route path="/agent/assessments/new" element={<NewAssessment />} />
       <Route path="/agent/assessments/:id" element={<AssessmentDetails />} />
     </Routes>
   );
