@@ -7,6 +7,7 @@ const corsOptions = require("./config/corsOptions");
 const notFound = require("./middleware/notFound");
 const errorHandler = require("./middleware/errorHandler");
 const healthRoutes = require("./routes/healthRoutes");
+const accessRoutes = require("./routes/accessRoutes");
 const app = express();
 
 // Security headers
@@ -53,6 +54,7 @@ app.get("/api/health", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/health", healthRoutes);
+app.use("/api/access", accessRoutes);
 app.use(notFound);
 
 // Central error handler
