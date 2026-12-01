@@ -67,7 +67,7 @@ function AppRoutes() {
       <Route path="/agent/recommendations/:id" element={<RecommendationDetails/>} />
       <Route path="/agent/profile" element={<AgentProfile/>} />
       <Route path="/agent/reports" element={<Reports/>} />
-      <Route path="/agent/notifications" element={<Notificaions/>} />
+      <Route path="/agent/notifications" element={<AgentNotificaions/>} />
       
     </Routes>
   );
