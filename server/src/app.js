@@ -9,6 +9,7 @@ const errorHandler = require("./middleware/errorHandler");
 const healthRoutes = require("./routes/healthRoutes");
 const accessRoutes = require("./routes/accessRoutes");
 const customerProfileRoutes = require("./routes/customerProfileRoutes");
+const districtRoutes = require("./routes/districtRoutes");
 const app = express();
 
 // Security headers
@@ -57,6 +58,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/health", healthRoutes);
 app.use("/api/access", accessRoutes);
 app.use("/api/customer/profile", customerProfileRoutes);
+app.use("/api/districts/", districtRoutes);
 app.use(notFound);
 
 // Central error handler
