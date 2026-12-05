@@ -51,13 +51,13 @@ async function authenticate(req, res, next) {
     }
 
     req.user = {
-      id: user.id,
-      fullName: user.full_name,
-      email: user.email,
-      phone: user.phone,
-      role: user.role,
-    };
-
+  id: user.id,
+  fullName: user.full_name,
+  email: user.email,
+  phone: user.phone,
+  role: user.role,
+  status: user.status,
+};
     next();
   } catch (error) {
     if (
