@@ -17,3 +17,4 @@ const register = async (userData) => {
 
   return response.data.user;
 };
+export default useAuth;
