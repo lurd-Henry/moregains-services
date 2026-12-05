@@ -179,7 +179,7 @@ async function login(req, res, next) {
 async function me(req, res) {
   res.status(200).json({
     success: true,
-    user: req.user,
+    user: publicUser(req.user),
   });
 }
 
