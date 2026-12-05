@@ -1,8 +1,20 @@
 const crypto = require("crypto");
 const { query, getPool } = require("../config/db");
 
+const {
+  createNotification,
+  notifyRole,
+} = require("../services/notificationService");
 
-// Generate a unique application reference.
+const {
+  createAuditLog,
+} = require("../services/auditLogService");
+
+
+// ==========================================
+// HELPERS
+// ==========================================
+
 function generateApplicationNumber() {
   const year = new Date().getFullYear();
   const random = crypto.randomBytes(4).toString("hex").toUpperCase();
@@ -10,9 +22,64 @@ function generateApplicationNumber() {
   return `MG-${year}-${random}`;
 }
 
+function getIpAddress(req) {
+  return req.ip || req.socket?.remoteAddress || null;
+}
 
+async function notifyApplicationAdministrators(
+  client,
+  title,
+  message,
+  applicationId
+) {
+  await notifyRole(
+    "operations_admin",
+    title,
+    message,
+    "loan_application",
+    applicationId,
+    client
+  );
+
+  await notifyRole(
+    "super_admin",
+    title,
+    message,
+    "loan_application",
+    applicationId,
+    client
+  );
+}
+
+async function notifyAssignedAgent(
+  client,
+  agentId,
+  title,
+  message,
+  applicationId
+) {
+  if (!agentId) return;
+
+  await createNotification(
+    agentId,
+    title,
+    message,
+    "loan_application",
+    applicationId,
+    client
+  );
+}
+
+
+// ==========================================
 // CUSTOMER: SUBMIT LOAN APPLICATION
+// ==========================================
+
 async function submitApplication(req, res, next) {
+  const pool = getPool();
+  let client;
+  let transactionStarted = false;
+
   try {
     const customerId = req.user.id;
 
@@ -38,19 +105,27 @@ async function submitApplication(req, res, next) {
       });
     }
 
-    // Check customer verification and district.
-    const profileResult = await query(
+    client = await pool.connect();
+
+    await client.query("BEGIN");
+    transactionStarted = true;
+
+    const profileResult = await client.query(
       `
       SELECT
         verification_status,
         district_id
       FROM customer_profiles
       WHERE user_id = $1
+      FOR UPDATE
       `,
       [customerId]
     );
 
     if (!profileResult.rows.length) {
+      await client.query("ROLLBACK");
+      transactionStarted = false;
+
       return res.status(404).json({
         success: false,
         message: "Customer profile not found.",
@@ -60,6 +135,9 @@ async function submitApplication(req, res, next) {
     const profile = profileResult.rows[0];
 
     if (profile.verification_status !== "verified") {
+      await client.query("ROLLBACK");
+      transactionStarted = false;
+
       return res.status(403).json({
         success: false,
         message: "Your account must be verified before applying for a loan.",
@@ -67,14 +145,16 @@ async function submitApplication(req, res, next) {
     }
 
     if (!profile.district_id) {
+      await client.query("ROLLBACK");
+      transactionStarted = false;
+
       return res.status(400).json({
         success: false,
         message: "Please complete your district information.",
       });
     }
 
-    // Confirm the district is active.
-    const districtResult = await query(
+    const districtResult = await client.query(
       `
       SELECT id
       FROM districts
@@ -85,14 +165,16 @@ async function submitApplication(req, res, next) {
     );
 
     if (!districtResult.rows.length) {
+      await client.query("ROLLBACK");
+      transactionStarted = false;
+
       return res.status(400).json({
         success: false,
         message: "Your selected district is not currently active.",
       });
     }
 
-    // Find an active agent assigned to this district.
-    const agentResult = await query(
+    const agentResult = await client.query(
       `
       SELECT u.id
       FROM agent_district_assignments ada
@@ -114,7 +196,7 @@ async function submitApplication(req, res, next) {
 
     const applicationNumber = generateApplicationNumber();
 
-    const result = await query(
+    const result = await client.query(
       `
       INSERT INTO loan_applications (
         application_number,
@@ -140,21 +222,79 @@ async function submitApplication(req, res, next) {
       ]
     );
 
+    const application = result.rows[0];
+
+    await createNotification(
+      customerId,
+      "Loan application received",
+      `Your loan application ${applicationNumber} has been submitted successfully and is awaiting review.`,
+      "loan_application",
+      application.id,
+      client
+    );
+
+    await notifyApplicationAdministrators(
+      client,
+      "New loan application",
+      `A new loan application (${applicationNumber}) has been submitted and requires administrative attention.`,
+      application.id
+    );
+
+    if (assignedAgentId) {
+      await notifyAssignedAgent(
+        client,
+        assignedAgentId,
+        "New application assigned",
+        `Loan application ${applicationNumber} has been assigned to you for field review.`,
+        application.id
+      );
+    }
+
+    await createAuditLog(client, {
+      userId: customerId,
+      action: "loan_application_submitted",
+      entityType: "loan_application",
+      entityId: application.id,
+      description: `Customer submitted loan application ${applicationNumber}.`,
+      newValues: {
+        applicationNumber,
+        requestedAmount: amount,
+        requestedDuration: duration,
+        districtId: profile.district_id,
+        assignedAgentId,
+        status: "submitted",
+      },
+      ipAddress: getIpAddress(req),
+    });
+
+    await client.query("COMMIT");
+    transactionStarted = false;
+
     return res.status(201).json({
       success: true,
       message: assignedAgentId
         ? "Loan application submitted successfully."
         : "Application submitted. An agent still needs to be assigned.",
-      application: result.rows[0],
+      application,
     });
 
   } catch (error) {
+    if (client && transactionStarted) {
+      await client.query("ROLLBACK").catch(() => {});
+    }
+
     next(error);
+
+  } finally {
+    if (client) client.release();
   }
 }
 
 
+// ==========================================
 // CUSTOMER: VIEW OWN APPLICATIONS
+// ==========================================
+
 async function getMyApplications(req, res, next) {
   try {
     const result = await query(
@@ -185,7 +325,10 @@ async function getMyApplications(req, res, next) {
 }
 
 
-// CUSTOMER: VIEW ONE OF THEIR APPLICATIONS
+// ==========================================
+// CUSTOMER: VIEW APPLICATION DETAILS
+// ==========================================
+
 async function getMyApplicationDetails(req, res, next) {
   try {
     const { id } = req.params;
@@ -225,7 +368,10 @@ async function getMyApplicationDetails(req, res, next) {
 }
 
 
+// ==========================================
 // AGENT: VIEW ASSIGNED APPLICATIONS
+// ==========================================
+
 async function getAssignedApplications(req, res, next) {
   try {
     const result = await query(
@@ -267,11 +413,19 @@ async function getAssignedApplications(req, res, next) {
 }
 
 
+// ==========================================
 // AGENT: SUBMIT APPLICATION RECOMMENDATION
+// ==========================================
+
 async function submitAgentRecommendation(req, res, next) {
+  const pool = getPool();
+  let client;
+  let transactionStarted = false;
+
   try {
     const { id } = req.params;
     const { notes } = req.body;
+    const agentId = req.user.id;
 
     if (!notes?.trim()) {
       return res.status(400).json({
@@ -280,17 +434,20 @@ async function submitAgentRecommendation(req, res, next) {
       });
     }
 
-    const result = await query(
+    client = await pool.connect();
+
+    await client.query("BEGIN");
+    transactionStarted = true;
+
+    const applicationResult = await client.query(
       `
-      UPDATE loan_applications la
-      SET
-        status = 'under_review',
-        updated_at = NOW()
-      FROM agent_district_assignments ada
+      SELECT la.*
+      FROM loan_applications la
+      JOIN agent_district_assignments ada
+        ON ada.agent_id = la.assigned_agent_id
+       AND ada.district_id = la.district_id
       WHERE la.id = $1
         AND la.assigned_agent_id = $2
-        AND la.district_id = ada.district_id
-        AND ada.agent_id = $2
         AND la.status IN ('submitted', 'under_review')
         AND EXISTS (
           SELECT 1
@@ -298,43 +455,112 @@ async function submitAgentRecommendation(req, res, next) {
           WHERE ca.application_id = la.id
             AND ca.agent_id = $2
         )
-      RETURNING la.*
+      FOR UPDATE OF la
       `,
-      [id, req.user.id]
+      [id, agentId]
     );
 
-    if (!result.rows.length) {
+    if (!applicationResult.rows.length) {
+      await client.query("ROLLBACK");
+      transactionStarted = false;
+
       return res.status(404).json({
         success: false,
         message: "Application not found, not assigned to you, or assessment missing.",
       });
     }
 
-    // Store the agent's recommendation in the assessment record.
-    await query(
+    const previousApplication = applicationResult.rows[0];
+
+    const assessmentResult = await client.query(
       `
       UPDATE credit_assessments
-      SET recommendation_notes = $1,
-          notes = $1
+      SET
+        recommendation_notes = $1,
+        notes = $1
       WHERE application_id = $2
         AND agent_id = $3
+      RETURNING *
       `,
-      [notes.trim(), id, req.user.id]
+      [notes.trim(), id, agentId]
     );
 
-    res.json({
+    if (!assessmentResult.rows.length) {
+      throw new Error("Credit assessment could not be updated.");
+    }
+
+    const updatedResult = await client.query(
+      `
+      UPDATE loan_applications
+      SET
+        status = 'under_review',
+        updated_at = NOW()
+      WHERE id = $1
+      RETURNING *
+      `,
+      [id]
+    );
+
+    const application = updatedResult.rows[0];
+
+    await createNotification(
+      application.customer_id,
+      "Application under review",
+      `Your loan application ${application.application_number} has received an agent recommendation and is awaiting administrative review.`,
+      "loan_application",
+      application.id,
+      client
+    );
+
+    await notifyApplicationAdministrators(
+      client,
+      "Agent recommendation submitted",
+      `An agent has submitted a recommendation for application ${application.application_number}. Administrative review is required.`,
+      application.id
+    );
+
+    await createAuditLog(client, {
+      userId: agentId,
+      action: "loan_application_recommendation_submitted",
+      entityType: "loan_application",
+      entityId: application.id,
+      description: `Agent submitted a recommendation for application ${application.application_number}.`,
+      oldValues: {
+        status: previousApplication.status,
+      },
+      newValues: {
+        status: "under_review",
+        recommendationNotes: notes.trim(),
+      },
+      ipAddress: getIpAddress(req),
+    });
+
+    await client.query("COMMIT");
+    transactionStarted = false;
+
+    return res.json({
       success: true,
       message: "Agent recommendation submitted for administrative review.",
-      application: result.rows[0],
+      application,
     });
 
   } catch (error) {
+    if (client && transactionStarted) {
+      await client.query("ROLLBACK").catch(() => {});
+    }
+
     next(error);
+
+  } finally {
+    if (client) client.release();
   }
 }
 
 
+// ==========================================
 // ADMIN: VIEW ALL APPLICATIONS
+// ==========================================
+
 async function getAllApplications(req, res, next) {
   try {
     const result = await query(
@@ -368,10 +594,14 @@ async function getAllApplications(req, res, next) {
 }
 
 
+// ==========================================
 // ADMIN: MAKE FINAL LOAN DECISION
+// ==========================================
+
 async function decideApplication(req, res, next) {
   const pool = getPool();
   let client;
+  let transactionStarted = false;
 
   try {
     const { id } = req.params;
@@ -431,6 +661,7 @@ async function decideApplication(req, res, next) {
     client = await pool.connect();
 
     await client.query("BEGIN");
+    transactionStarted = true;
 
     const applicationResult = await client.query(
       `
@@ -441,13 +672,14 @@ async function decideApplication(req, res, next) {
       JOIN customer_profiles cp
         ON cp.user_id = la.customer_id
       WHERE la.id = $1
-      FOR UPDATE
+      FOR UPDATE OF la
       `,
       [id]
     );
 
     if (!applicationResult.rows.length) {
       await client.query("ROLLBACK");
+      transactionStarted = false;
 
       return res.status(404).json({
         success: false,
@@ -466,6 +698,7 @@ async function decideApplication(req, res, next) {
 
     if (!allowedStatuses.includes(application.status)) {
       await client.query("ROLLBACK");
+      transactionStarted = false;
 
       return res.status(409).json({
         success: false,
@@ -473,12 +706,12 @@ async function decideApplication(req, res, next) {
       });
     }
 
-    // Recheck verification before approving.
     if (
       decision === "approved" &&
       application.verification_status !== "verified"
     ) {
       await client.query("ROLLBACK");
+      transactionStarted = false;
 
       return res.status(403).json({
         success: false,
@@ -494,6 +727,7 @@ async function decideApplication(req, res, next) {
       )
     ) {
       await client.query("ROLLBACK");
+      transactionStarted = false;
 
       return res.status(400).json({
         success: false,
@@ -529,21 +763,85 @@ async function decideApplication(req, res, next) {
       ]
     );
 
-    await client.query("COMMIT");
+    const updatedApplication = result.rows[0];
 
-    res.json({
+    const decisionMessages = {
+      approved: {
+        title: "Loan application approved",
+        message: `Your loan application ${application.application_number} has been approved. Your application is moving to the disbursement stage.`,
+      },
+
+      rejected: {
+        title: "Loan application update",
+        message: `Your loan application ${application.application_number} has been declined. Please review any administrative notes provided.`,
+      },
+
+      additional_information: {
+        title: "More information required",
+        message: `Additional information is required for your loan application ${application.application_number}: ${additionalInformation.trim()}`,
+      },
+
+      reverification_required: {
+        title: "Re-verification required",
+        message: `Your loan application ${application.application_number} requires further customer verification before it can proceed.`,
+      },
+    };
+
+    const notification = decisionMessages[decision];
+
+    await createNotification(
+      application.customer_id,
+      notification.title,
+      notification.message,
+      "loan_application",
+      application.id,
+      client
+    );
+
+    await notifyAssignedAgent(
+      client,
+      application.assigned_agent_id,
+      `Application ${decision.replace(/_/g, " ")}`,
+      `Application ${application.application_number} has received an administrative decision: ${decision.replace(/_/g, " ")}.`,
+      application.id
+    );
+
+    await createAuditLog(client, {
+      userId: req.user.id,
+      action: `loan_application_${decision}`,
+      entityType: "loan_application",
+      entityId: application.id,
+      description: `Administrator ${decision.replace(/_/g, " ")} application ${application.application_number}.`,
+      oldValues: {
+        status: application.status,
+        approvedAmount: application.approved_amount,
+        approvedDuration: application.approved_duration,
+      },
+      newValues: {
+        status: decision,
+        approvedAmount: finalAmount,
+        approvedDuration: finalDuration,
+        notes: notes?.trim() || null,
+        additionalInformation:
+          decision === "additional_information"
+            ? additionalInformation.trim()
+            : null,
+      },
+      ipAddress: getIpAddress(req),
+    });
+
+    await client.query("COMMIT");
+    transactionStarted = false;
+
+    return res.json({
       success: true,
       message: `Loan application ${decision.replace(/_/g, " ")}.`,
-      application: result.rows[0],
+      application: updatedApplication,
     });
 
   } catch (error) {
-    if (client) {
-      try {
-        await client.query("ROLLBACK");
-      } catch (rollbackError) {
-        console.error("Application rollback failed:", rollbackError.message);
-      }
+    if (client && transactionStarted) {
+      await client.query("ROLLBACK").catch(() => {});
     }
 
     next(error);
@@ -553,6 +851,10 @@ async function decideApplication(req, res, next) {
   }
 }
 
+
+// ==========================================
+// EXPORTS
+// ==========================================
 
 module.exports = {
   submitApplication,
