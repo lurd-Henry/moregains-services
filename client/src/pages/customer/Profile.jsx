@@ -20,8 +20,12 @@ function Profile() {
   const [editing, setEditing] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [districtError, setDistrictError] = useState("");
+
+  const [districts, setDistricts] = useState([]);
 
   const [profile, setProfile] = useState({
     id: "",
@@ -38,51 +42,75 @@ function Profile() {
     status: "",
     verification_status: "",
     profile_completion: 0,
+    created_at: "",
   });
 
   const [originalProfile, setOriginalProfile] = useState(null);
 
   const loadProfile = async () => {
+    const response = await api.get("/api/customer/profile");
+    const data = response.data.profile;
+
+    const loadedProfile = {
+      ...data,
+      full_name: data.full_name || "",
+      email: data.email || "",
+      phone: data.phone || "",
+      gender: data.gender || "",
+      date_of_birth: data.date_of_birth
+        ? String(data.date_of_birth).slice(0, 10)
+        : "",
+      address: data.address || "",
+      occupation: data.occupation || "",
+      district_id: data.district_id || "",
+      district_name: data.district_name || "",
+      district_state: data.district_state || "",
+      status: data.status || "",
+      verification_status: data.verification_status || "pending",
+      profile_completion: Number(data.profile_completion) || 0,
+      created_at: data.created_at || "",
+    };
+
+    setProfile(loadedProfile);
+    setOriginalProfile(loadedProfile);
+  };
+
+  const loadDistricts = async () => {
     try {
-      setLoading(true);
-      setError("");
+      setDistrictError("");
 
-      const response = await api.get("/api/customer/profile");
-      const data = response.data.profile;
+      const response = await api.get("/api/districts");
 
-      const loadedProfile = {
-        ...data,
-        full_name: data.full_name || "",
-        email: data.email || "",
-        phone: data.phone || "",
-        gender: data.gender || "",
-        date_of_birth: data.date_of_birth
-          ? String(data.date_of_birth).slice(0, 10)
-          : "",
-        address: data.address || "",
-        occupation: data.occupation || "",
-        district_id: data.district_id || "",
-        district_name: data.district_name || "",
-        district_state: data.district_state || "",
-        status: data.status || "",
-        verification_status: data.verification_status || "pending",
-        profile_completion: Number(data.profile_completion) || 0,
-      };
-
-      setProfile(loadedProfile);
-      setOriginalProfile(loadedProfile);
+      setDistricts(response.data.districts || []);
     } catch (err) {
-      setError(
+      setDistrictError(
         err.response?.data?.message ||
-          "Unable to load your profile. Please try again."
+          "Districts could not be loaded. Please try again later."
       );
-    } finally {
-      setLoading(false);
     }
   };
 
   useEffect(() => {
-    loadProfile();
+    const initializePage = async () => {
+      try {
+        setLoading(true);
+        setError("");
+
+        await Promise.all([
+          loadProfile(),
+          loadDistricts(),
+        ]);
+      } catch (err) {
+        setError(
+          err.response?.data?.message ||
+            "Unable to load your profile. Please try again."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initializePage();
   }, []);
 
   const updateField = (field, value) => {
@@ -126,7 +154,8 @@ function Profile() {
       );
 
       setSuccess(
-        response.data.message || "Profile updated successfully."
+        response.data.message ||
+          "Profile updated successfully."
       );
 
       setEditing(false);
@@ -141,9 +170,6 @@ function Profile() {
       setSaving(false);
     }
   };
-
-  const verificationStatus =
-    profile.verification_status || "pending";
 
   const verificationLabel = (value) => {
     if (!value) return "Pending";
@@ -170,7 +196,9 @@ function Profile() {
           type={type}
           value={profile[name] || ""}
           readOnly={!editing || readOnly}
-          onChange={(e) => updateField(name, e.target.value)}
+          onChange={(e) =>
+            updateField(name, e.target.value)
+          }
         />
       </div>
     </div>
@@ -192,12 +220,23 @@ function Profile() {
   }
 
   const nameParts = profile.full_name.trim().split(/\s+/);
-  const firstName = nameParts[0] || "Customer";
+
   const initials = nameParts
     .slice(0, 2)
     .map((part) => part.charAt(0))
     .join("")
     .toUpperCase();
+
+  const selectedDistrict = districts.find(
+    (district) =>
+      String(district.id) === String(profile.district_id)
+  );
+
+  const accountStatus = profile.status || "pending";
+  const completion = Math.min(
+    100,
+    Math.max(0, profile.profile_completion)
+  );
 
   return (
     <DashboardLayout
@@ -219,11 +258,12 @@ function Profile() {
 
         {!editing ? (
           <button
+            type="button"
             className="mg-primary-button"
             onClick={() => {
               setEditing(true);
-              setSuccess("");
               setError("");
+              setSuccess("");
             }}
           >
             <Pencil size={17} />
@@ -232,6 +272,7 @@ function Profile() {
         ) : (
           <div className="mg-profile-actions">
             <button
+              type="button"
               className="mg-secondary-button"
               onClick={handleCancel}
               disabled={saving}
@@ -240,8 +281,9 @@ function Profile() {
             </button>
 
             <button
+              type="submit"
+              form="customer-profile-form"
               className="mg-primary-button"
-              onClick={handleSave}
               disabled={saving}
             >
               <Save size={17} />
@@ -263,7 +305,10 @@ function Profile() {
         </div>
       )}
 
-      <form onSubmit={handleSave}>
+      <form
+        id="customer-profile-form"
+        onSubmit={handleSave}
+      >
         <div className="mg-profile-grid">
           <section className="mg-profile-card mg-profile-main">
             <div className="mg-profile-cover" />
@@ -271,6 +316,7 @@ function Profile() {
             <div className="mg-profile-identity">
               <div className="mg-profile-photo">
                 <UserRound size={34} />
+
                 <button
                   type="button"
                   aria-label="Change profile picture"
@@ -287,7 +333,7 @@ function Profile() {
 
                 <span className="mg-status-badge success">
                   <ShieldCheck size={14} />
-                  {verificationLabel(profile.status)}
+                  {verificationLabel(accountStatus)}
                 </span>
               </div>
             </div>
@@ -377,37 +423,76 @@ function Profile() {
                 readOnly
               />
 
-              <Field
-                label="District"
-                name="district_name"
-                icon={MapPin}
-                readOnly
-              />
+              <div className="mg-profile-field">
+                <label htmlFor="district_id">District</label>
+
+                <div className="mg-profile-input">
+                  <MapPin size={18} />
+
+                  <select
+                    id="district_id"
+                    value={profile.district_id || ""}
+                    disabled={!editing || districts.length === 0}
+                    onChange={(e) => {
+                      const district = districts.find(
+                        (item) =>
+                          String(item.id) === e.target.value
+                      );
+
+                      updateField(
+                        "district_id",
+                        e.target.value
+                      );
+
+                      if (district) {
+                        updateField(
+                          "district_name",
+                          district.name
+                        );
+
+                        updateField(
+                          "district_state",
+                          district.state
+                        );
+                      }
+                    }}
+                  >
+                    <option value="">
+                      Select your district
+                    </option>
+
+                    {districts.map((district) => (
+                      <option
+                        key={district.id}
+                        value={district.id}
+                      >
+                        {district.name}, {district.state}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {districtError && (
+                  <small>{districtError}</small>
+                )}
+              </div>
             </div>
 
             <p className="mg-profile-hint">
-              To change your district, contact support. District
-              selection will be enabled when the district directory
-              is connected.
+              Your district helps Moregains identify the
+              appropriate service area for your account.
             </p>
 
             <div className="mg-profile-divider" />
 
             <div className="mg-profile-section-title">
               <h3>Profile Completion</h3>
-              <span>
-                {profile.profile_completion}% completed
-              </span>
+              <span>{completion}% completed</span>
             </div>
 
             <div className="mg-profile-progress">
               <div
-                style={{
-                  width: `${Math.min(
-                    100,
-                    Math.max(0, profile.profile_completion)
-                  )}%`,
-                }}
+                style={{ width: `${completion}%` }}
               />
             </div>
           </section>
@@ -421,43 +506,51 @@ function Profile() {
               <h3>Identity Verification</h3>
 
               <p>
-                Complete your identity checks to improve your
-                eligibility for financial services.
+                Complete your identity checks to improve
+                your eligibility for financial services.
               </p>
 
               <div className="mg-verification-item">
                 <span>Overall Verification</span>
+
                 <strong
                   className={
-                    verificationStatus === "verified"
+                    profile.verification_status === "verified"
                       ? "verified"
                       : "pending"
                   }
                 >
-                  {verificationLabel(verificationStatus)}
+                  {verificationLabel(
+                    profile.verification_status
+                  )}
                 </strong>
               </div>
 
               <div className="mg-verification-item">
                 <span>NIN Verification</span>
-                <strong className="pending">Not connected</strong>
+                <strong className="pending">
+                  Not connected
+                </strong>
               </div>
 
               <div className="mg-verification-item">
                 <span>BVN Verification</span>
-                <strong className="pending">Not connected</strong>
+                <strong className="pending">
+                  Not connected
+                </strong>
               </div>
 
               <div className="mg-verification-item">
                 <span>Facial Verification</span>
-                <strong className="pending">Not connected</strong>
+                <strong className="pending">
+                  Not connected
+                </strong>
               </div>
 
               <button
                 type="button"
                 className="mg-secondary-button full-width"
                 disabled
-                title="Verification integration is not available yet"
               >
                 Verification Coming Soon
               </button>
@@ -475,13 +568,12 @@ function Profile() {
                 <span>Member since</span>
                 <strong>
                   {profile.created_at
-                    ? new Date(profile.created_at).toLocaleDateString(
-                        "en-NG",
-                        {
-                          month: "long",
-                          year: "numeric",
-                        }
-                      )
+                    ? new Date(
+                        profile.created_at
+                      ).toLocaleDateString("en-NG", {
+                        month: "long",
+                        year: "numeric",
+                      })
                     : "Not available"}
                 </strong>
               </div>
@@ -490,18 +582,27 @@ function Profile() {
                 <span>Account status</span>
                 <strong
                   className={
-                    profile.status === "active"
+                    accountStatus === "active"
                       ? "verified"
                       : "pending"
                   }
                 >
-                  {verificationLabel(profile.status)}
+                  {verificationLabel(accountStatus)}
+                </strong>
+              </div>
+
+              <div>
+                <span>District</span>
+                <strong>
+                  {selectedDistrict?.name ||
+                    profile.district_name ||
+                    "Not selected"}
                 </strong>
               </div>
 
               <div>
                 <span>Profile completion</span>
-                <strong>{profile.profile_completion}%</strong>
+                <strong>{completion}%</strong>
               </div>
             </div>
           </aside>
