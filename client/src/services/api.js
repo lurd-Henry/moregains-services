@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL:
     import.meta.env.VITE_API_URL ||
-    "https://moregain-api.onrender.com",
+    "https://moregains-api.onrender.com",
   headers: {
     "Content-Type": "application/json",
   },
