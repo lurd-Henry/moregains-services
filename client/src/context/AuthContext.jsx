@@ -11,26 +11,12 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+
   const [token, setToken] = useState(
     () => localStorage.getItem("moregains_token")
   );
+
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const interceptor = api.interceptors.request.use((config) => {
-      const savedToken = localStorage.getItem("moregains_token");
-
-      if (savedToken) {
-        config.headers.Authorization = `Bearer ${savedToken}`;
-      }
-
-      return config;
-    });
-
-    return () => {
-      api.interceptors.request.eject(interceptor);
-    };
-  }, []);
 
   const logout = () => {
     localStorage.removeItem("moregains_token");
@@ -41,15 +27,36 @@ export const AuthProvider = ({ children }) => {
   const fetchUser = async () => {
     try {
       const response = await api.get("/api/auth/me");
-      const currentUser = response.data.user || response.data;
+
+      const currentUser =
+        response.data.user || response.data;
 
       setUser(currentUser);
+
       return currentUser;
     } catch (error) {
       logout();
       return null;
     }
   };
+
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      logout();
+    };
+
+    window.addEventListener(
+      "moregains:unauthorized",
+      handleUnauthorized
+    );
+
+    return () => {
+      window.removeEventListener(
+        "moregains:unauthorized",
+        handleUnauthorized
+      );
+    };
+  }, []);
 
   useEffect(() => {
     const initializeAuth = async () => {
@@ -74,10 +81,15 @@ export const AuthProvider = ({ children }) => {
     const receivedToken = response.data.token;
 
     if (!receivedToken) {
-      throw new Error("Authentication token was not returned.");
+      throw new Error(
+        "Authentication token was not returned."
+      );
     }
 
-    localStorage.setItem("moregains_token", receivedToken);
+    localStorage.setItem(
+      "moregains_token",
+      receivedToken
+    );
 
     setToken(receivedToken);
     setUser(response.data.user);
@@ -94,10 +106,15 @@ export const AuthProvider = ({ children }) => {
     const receivedToken = response.data.token;
 
     if (!receivedToken) {
-      throw new Error("Authentication token was not returned.");
+      throw new Error(
+        "Authentication token was not returned."
+      );
     }
 
-    localStorage.setItem("moregains_token", receivedToken);
+    localStorage.setItem(
+      "moregains_token",
+      receivedToken
+    );
 
     setToken(receivedToken);
     setUser(response.data.user);
@@ -127,7 +144,9 @@ export const useAuth = () => {
   const context = useContext(AuthContext);
 
   if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider.");
+    throw new Error(
+      "useAuth must be used inside AuthProvider."
+    );
   }
 
   return context;
