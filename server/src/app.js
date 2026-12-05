@@ -20,7 +20,7 @@ const ledgerRoutes = require("./routes/ledgerRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const auditLogRoutes = require("./routes/auditLogRoutes");
 const reportRoutes = require("./routes/reportRoutes");
-
+const supportRoutes = require("./routes/supportRoutes");
 const corsOptions = require("./config/corsOptions");
 
 const notFound = require("./middleware/notFound");
@@ -85,7 +85,7 @@ app.use("/api/loan-applications", loanTermsRoutes);
 app.use("/api/disbursements", disbursementRoutes);
 app.use("/api/loans", loanRoutes);
 app.use("/api/repayments", repaymentRoutes);
-
+app.use("/api/support", supportRoutes);
 app.use("/api/ledger", ledgerRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/audit-logs", auditLogRoutes);
