@@ -25,13 +25,13 @@ router.post(
 );
 
 router.get(
-  "/my-applications",
+  "/applications",
   authorizeRoles("customer"),
   getMyApplications
 );
 
 router.get(
-  "/my-applications/:id",
+  "/applications/:id",
   authorizeRoles("customer"),
   getMyApplicationDetails
 );
