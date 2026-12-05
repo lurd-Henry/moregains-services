@@ -19,6 +19,7 @@ const loanRoutes = require("./routes/loanRoutes");
 const loanTermsRoutes = require("./routes/loanTermsRoutes");
 const repaymentRoutes = require("./routes/repaymentRoutes");
 const ledgerRoutes = require("./routes/ledgerRoutes");
+const notificationRoutes = require("./routes/notificationRoutes");
 const app = express();
 
 // Security headers
@@ -77,6 +78,7 @@ app.use("/api/loans", loanRoutes);
 app.use("/api/loan-applications", loanTermsRoutes);
 app.use("/api/repayments", repaymentRoutes);
 app.use("/api/ledger", ledgerRoutes);
+app.use("/api/notifications", notificationRoutes);
 app.use(notFound);
 
 // Central error handler
