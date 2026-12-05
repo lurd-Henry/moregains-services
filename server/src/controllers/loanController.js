@@ -27,29 +27,42 @@ const getAllLoans = async (req, res, next) => {
 };
 
 // CUSTOMER LOANS
-const getMyLoans = async (req, res, next) => {
+async function getMyLoans(req, res, next) {
   try {
-    const result = await getPool().query(
-      `SELECT
-         l.*,
-         a.application_number
-       FROM loans l
-       JOIN loan_applications a ON a.id = l.application_id
-       WHERE l.customer_id = $1
-       ORDER BY l.created_at DESC`,
+    const result = await query(
+      `
+      SELECT
+        l.*,
+        a.application_number,
+        a.requested_duration,
+        a.approved_duration,
+        a.loan_purpose,
+        a.status AS application_status
+
+      FROM loans l
+
+      INNER JOIN customer_profiles cp
+        ON cp.id = l.customer_id
+
+      LEFT JOIN loan_applications a
+        ON a.id = l.application_id
+
+      WHERE cp.user_id = $1
+
+      ORDER BY l.created_at DESC
+      `,
       [req.user.id]
     );
 
-    res.json({
+    return res.json({
       success: true,
       count: result.rowCount,
-      loans: result.rows
+      loans: result.rows,
     });
   } catch (error) {
     next(error);
   }
-};
-
+}
 // SINGLE LOAN DETAILS
 const getLoanById = async (req, res, next) => {
   try {
