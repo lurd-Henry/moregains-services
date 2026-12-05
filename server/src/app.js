@@ -21,6 +21,7 @@ const repaymentRoutes = require("./routes/repaymentRoutes");
 const ledgerRoutes = require("./routes/ledgerRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const auditLogRoutes = require("./routes/auditLogRoutes");
+const reportRoutes = require("./routes/reportRoutes");
 const app = express();
 
 // Security headers
@@ -81,6 +82,7 @@ app.use("/api/repayments", repaymentRoutes);
 app.use("/api/ledger", ledgerRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/audit-logs", auditLogRoutes);
+app.use("/api/reports", reportRoutes);
 app.use(notFound);
 
 // Central error handler
