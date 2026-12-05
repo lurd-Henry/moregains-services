@@ -13,7 +13,14 @@ const {
 // GET ALL DISTRICTS
 async function getDistricts(req, res, next) {
   try {
-    const result = await query(`
+    const isAdmin = [
+      "operations_admin",
+      "finance_admin",
+      "super_admin",
+    ].includes(req.user.role);
+
+    const result = await query(
+      `
       SELECT
         d.id,
         d.name,
@@ -26,14 +33,17 @@ async function getDistricts(req, res, next) {
       FROM districts d
       LEFT JOIN agent_district_assignments ada
         ON ada.district_id = d.id
+      ${isAdmin ? "" : "WHERE d.status = 'active'"}
       GROUP BY d.id
       ORDER BY d.name ASC
-    `);
+      `
+    );
 
     res.json({
       success: true,
       districts: result.rows,
     });
+
   } catch (error) {
     next(error);
   }
