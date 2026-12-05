@@ -13,6 +13,7 @@ const districtRoutes = require("./routes/districtRoutes");
 const verificationRoutes = require("./routes/verificationRoutes");
 const fieldVisitRoutes = require("./routes/fieldVisitRoutes");
 const creditAssessmentRoutes = require("./routes/creditAssessmentRoutes");
+const loanApplicationRoutes = require("./routes/loanApplicationRoutes");
 const app = express();
 
 // Security headers
@@ -65,6 +66,7 @@ app.use("/api/districts", districtRoutes);
 app.use("/api/verifications", verificationRoutes);
 app.use("/api/field-visits", fieldVisitRoutes);
 app.use("/api/credit-assessments", creditAssessmentRoutes);
+app.use("/api/loan-applications", loanApplicationRoutes);
 app.use(notFound);
 
 // Central error handler
