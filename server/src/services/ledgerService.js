@@ -13,17 +13,24 @@ async function recordBalancedTransaction(client, data) {
         amount
     } = data;
 
-    const transactionAmount = Number(amount);
+    // Keep monetary values as decimal strings.
+    // PostgreSQL NUMERIC handles the actual precision.
+    const transactionAmount = String(amount ?? "").trim();
 
-    if (
-        !Number.isFinite(transactionAmount) ||
-        transactionAmount <= 0
-    ) {
+    if (!/^\d+(\.\d{1,2})?$/.test(transactionAmount)) {
         throw new Error("Invalid ledger transaction amount.");
+    }
+
+    if (Number(transactionAmount) <= 0) {
+        throw new Error("Ledger amount must be greater than zero.");
     }
 
     if (!entryType || !sourceType || !sourceId) {
         throw new Error("Missing ledger transaction information.");
+    }
+
+    if (!client || typeof client.query !== "function") {
+        throw new Error("A valid database transaction client is required.");
     }
 
     const transactionGroupId = randomUUID();
@@ -36,12 +43,12 @@ async function recordBalancedTransaction(client, data) {
                 accountCode: "LOANS_RECEIVABLE",
                 accountName: "Loans Receivable",
                 debit: transactionAmount,
-                credit: 0
+                credit: "0.00"
             },
             {
                 accountCode: "BANK_CASH",
                 accountName: "Bank and Cash",
-                debit: 0,
+                debit: "0.00",
                 credit: transactionAmount
             }
         ];
@@ -51,31 +58,17 @@ async function recordBalancedTransaction(client, data) {
                 accountCode: "BANK_CASH",
                 accountName: "Bank and Cash",
                 debit: transactionAmount,
-                credit: 0
+                credit: "0.00"
             },
             {
                 accountCode: "LOANS_RECEIVABLE",
                 accountName: "Loans Receivable",
-                debit: 0,
+                debit: "0.00",
                 credit: transactionAmount
             }
         ];
     } else {
         throw new Error("Unsupported ledger transaction type.");
-    }
-
-    const totalDebit = entries.reduce(
-        (sum, entry) => sum + entry.debit,
-        0
-    );
-
-    const totalCredit = entries.reduce(
-        (sum, entry) => sum + entry.credit,
-        0
-    );
-
-    if (totalDebit !== totalCredit) {
-        throw new Error("Ledger transaction is not balanced.");
     }
 
     for (const entry of entries) {
@@ -119,8 +112,8 @@ async function recordBalancedTransaction(client, data) {
 
     return {
         transactionGroupId,
-        debit: totalDebit,
-        credit: totalCredit
+        amount: transactionAmount,
+        entriesCreated: entries.length
     };
 }
 
