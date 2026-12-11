@@ -1,67 +1,87 @@
 const express = require("express");
-const router = express.Router();
-
-const {
-  submitRepayment,
-  getMyRepayments,
-  getMyAgentRepayments,
-  getAllRepayments,
-  confirmRepayment,
-  rejectRepayment
-} = require("../controllers/repaymentController");
 
 const authenticate = require("../middleware/authenticate");
 const authorizeRoles = require("../middleware/authorizeRoles");
 
+const uploadReceipt = require("../middleware/uploadReceipt");
+
+const {
+    submitRepayment,
+    getMyRepayments,
+    getMyRepaymentDetails,
+    getMyAgentRepayments,
+    getAllRepayments,
+    confirmRepayment,
+    rejectRepayment
+} = require("../controllers/repaymentController");
+
+const router = express.Router();
+
 router.use(authenticate);
 
-// Customer submits bank transfer repayment.
+
+// CUSTOMER
 router.post(
-  "/submit",
-  authorizeRoles("customer"),
-  submitRepayment
+    "/submit",
+    authorizeRoles("customer"),
+    uploadReceipt.single("receipt"),
+    submitRepayment
 );
 
-// Agent submits cash repayment for assigned customer.
+router.get(
+    "/my-repayments",
+    authorizeRoles("customer"),
+    getMyRepayments
+);
+
+router.get(
+    "/my-repayments/:id",
+    authorizeRoles("customer"),
+    getMyRepaymentDetails
+);
+
+
+// AGENT
 router.post(
-  "/agent-submit",
-  authorizeRoles("agent"),
-  submitRepayment
+    "/agent-submit",
+    authorizeRoles("agent"),
+    uploadReceipt.single("receipt"),
+    submitRepayment
 );
 
-// Customer history.
 router.get(
-  "/my-repayments",
-  authorizeRoles("customer"),
-  getMyRepayments
+    "/agent-repayments",
+    authorizeRoles("agent"),
+    getMyAgentRepayments
 );
 
-// Agent history.
+
+// ADMIN
 router.get(
-  "/agent-repayments",
-  authorizeRoles("agent"),
-  getMyAgentRepayments
+    "/",
+    authorizeRoles(
+        "finance_admin",
+        "super_admin"
+    ),
+    getAllRepayments
 );
 
-// Admin repayment management.
-router.get(
-  "/",
-  authorizeRoles("finance_admin", "super_admin"),
-  getAllRepayments
-);
-
-// Admin confirmation.
 router.patch(
-  "/:id/confirm",
-  authorizeRoles("finance_admin", "super_admin"),
-  confirmRepayment
+    "/:id/confirm",
+    authorizeRoles(
+        "finance_admin",
+        "super_admin"
+    ),
+    confirmRepayment
 );
 
-// Admin rejection.
 router.patch(
-  "/:id/reject",
-  authorizeRoles("finance_admin", "super_admin"),
-  rejectRepayment
+    "/:id/reject",
+    authorizeRoles(
+        "finance_admin",
+        "super_admin"
+    ),
+    rejectRepayment
 );
 
 module.exports = router;
