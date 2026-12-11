@@ -1,5 +1,7 @@
 const { getPool } = require("../config/db");
 
+const cloudinary = require("../config/cloudinary");
+
 const {
     recordBalancedTransaction
 } = require("../services/ledgerService");
@@ -14,19 +16,47 @@ const {
 } = require("../services/auditLogService");
 
 
+const uploadToCloudinary = (file) => {
+    return new Promise((resolve, reject) => {
+        const isPdf = file.mimetype === "application/pdf";
+
+        const uploadStream = cloudinary.uploader.upload_stream(
+            {
+                folder: "moregains/repayment-receipts",
+                resource_type: isPdf ? "raw" : "image",
+                allowed_formats: [
+                    "jpg",
+                    "jpeg",
+                    "png",
+                    "webp",
+                    "pdf"
+                ],
+                use_filename: false,
+                unique_filename: true
+            },
+            (error, result) => {
+                if (error) return reject(error);
+
+                resolve(result);
+            }
+        );
+
+        uploadStream.end(file.buffer);
+    });
+};
+
+
 // SUBMIT REPAYMENT
 const submitRepayment = async (req, res, next) => {
     const {
         loan_id,
         amount,
         payment_method,
-        receipt_url,
         transaction_reference
     } = req.body;
 
     const role = req.user.role;
 
-    // Validate amount using decimal notation.
     const repaymentAmount = String(amount ?? "").trim();
 
     if (
@@ -40,7 +70,6 @@ const submitRepayment = async (req, res, next) => {
         });
     }
 
-    // Enforce payment method by role.
     if (
         role === "customer" &&
         payment_method !== "bank_transfer"
@@ -68,17 +97,16 @@ const submitRepayment = async (req, res, next) => {
         });
     }
 
-    if (!receipt_url || !String(receipt_url).trim()) {
+    if (!req.file) {
         return res.status(400).json({
             success: false,
-            message: "Payment receipt is required."
+            message: "Please upload your payment receipt."
         });
     }
 
     if (
         payment_method === "bank_transfer" &&
-        (!transaction_reference ||
-            !String(transaction_reference).trim())
+        !String(transaction_reference || "").trim()
     ) {
         return res.status(400).json({
             success: false,
@@ -92,20 +120,33 @@ const submitRepayment = async (req, res, next) => {
 
     let client;
     let transactionStarted = false;
+    let uploadedAsset = null;
 
     try {
+        // Upload receipt before opening the database transaction.
+        const uploadResult = await uploadToCloudinary(req.file);
+
+        uploadedAsset = uploadResult;
+
         client = await getPool().connect();
 
         await client.query("BEGIN");
         transactionStarted = true;
 
+        // Resolve the customer and assigned agent profiles.
         const loanResult = await client.query(
             `SELECT
                 l.*,
-                a.assigned_agent_id
+                cp.user_id AS customer_user_id,
+                a.assigned_agent_id,
+                ap.user_id AS assigned_agent_user_id
             FROM loans l
+            JOIN customer_profiles cp
+                ON cp.id = l.customer_id
             JOIN loan_applications a
                 ON a.id = l.application_id
+            LEFT JOIN agent_profiles ap
+                ON ap.id = a.assigned_agent_id
             WHERE l.id = $1
             FOR UPDATE OF l`,
             [loan_id]
@@ -135,10 +176,10 @@ const submitRepayment = async (req, res, next) => {
             throw error;
         }
 
-        // Customer ownership check.
+        // Verify customer ownership using users.id.
         if (
             role === "customer" &&
-            loan.customer_id !== req.user.id
+            String(loan.customer_user_id) !== String(req.user.id)
         ) {
             const error = new Error(
                 "You cannot submit repayment for another customer's loan."
@@ -147,19 +188,28 @@ const submitRepayment = async (req, res, next) => {
             throw error;
         }
 
-        // Agent assignment check.
-        if (
-            role === "agent" &&
-            loan.assigned_agent_id !== req.user.id
-        ) {
-            const error = new Error(
-                "This customer is not assigned to you."
+        // Verify agent assignment using agent_profiles.id.
+        if (role === "agent") {
+            const agentResult = await client.query(
+                `SELECT id
+                 FROM agent_profiles
+                 WHERE user_id = $1`,
+                [req.user.id]
             );
-            error.statusCode = 403;
-            throw error;
+
+            if (
+                !agentResult.rowCount ||
+                String(loan.assigned_agent_id) !==
+                    String(agentResult.rows[0].id)
+            ) {
+                const error = new Error(
+                    "This customer is not assigned to you."
+                );
+                error.statusCode = 403;
+                throw error;
+            }
         }
 
-        // Compare using PostgreSQL NUMERIC.
         const amountCheck = await client.query(
             `SELECT $1::NUMERIC <= $2::NUMERIC AS valid`,
             [
@@ -176,7 +226,6 @@ const submitRepayment = async (req, res, next) => {
             throw error;
         }
 
-        // Prevent duplicate transaction references.
         if (reference) {
             const duplicate = await client.query(
                 `SELECT id
@@ -193,6 +242,11 @@ const submitRepayment = async (req, res, next) => {
                 throw error;
             }
         }
+
+        const assignedAgentId =
+            payment_method === "cash_to_agent"
+                ? loan.assigned_agent_id
+                : null;
 
         const result = await client.query(
             `INSERT INTO repayments (
@@ -221,17 +275,14 @@ const submitRepayment = async (req, res, next) => {
                 repaymentAmount,
                 payment_method,
                 req.user.id,
-                payment_method === "cash_to_agent"
-                    ? req.user.id
-                    : null,
-                String(receipt_url).trim(),
+                assignedAgentId,
+                uploadResult.secure_url,
                 reference
             ]
         );
 
         const repayment = result.rows[0];
 
-        // Notify finance administrators.
         await notifyRole(
             "finance_admin",
             "New Repayment Submitted",
@@ -241,7 +292,6 @@ const submitRepayment = async (req, res, next) => {
             client
         );
 
-        // Also notify super administrators.
         await notifyRole(
             "super_admin",
             "New Repayment Submitted",
@@ -251,7 +301,6 @@ const submitRepayment = async (req, res, next) => {
             client
         );
 
-        // Record submission activity.
         await createAuditLog(client, {
             userId: req.user.id,
             action: "repayment_submitted",
@@ -284,8 +333,26 @@ const submitRepayment = async (req, res, next) => {
                 await client.query("ROLLBACK");
             } catch (rollbackError) {
                 console.error(
-                    "Repayment submission rollback failed:",
+                    "Repayment rollback failed:",
                     rollbackError.message
+                );
+            }
+        }
+
+        // Remove uploaded receipt if database submission failed.
+        if (uploadedAsset?.public_id) {
+            try {
+                await cloudinary.uploader.destroy(
+                    uploadedAsset.public_id,
+                    {
+                        resource_type:
+                            uploadedAsset.resource_type || "image"
+                    }
+                );
+            } catch (cleanupError) {
+                console.error(
+                    "Cloudinary cleanup failed:",
+                    cleanupError.message
                 );
             }
         }
@@ -323,7 +390,9 @@ const getMyRepayments = async (req, res, next) => {
             FROM repayments r
             JOIN loans l
                 ON l.id = r.loan_id
-            WHERE r.customer_id = $1
+            JOIN customer_profiles cp
+                ON cp.id = r.customer_id
+            WHERE cp.user_id = $1
             ORDER BY r.submitted_at DESC`,
             [req.user.id]
         );
@@ -332,6 +401,42 @@ const getMyRepayments = async (req, res, next) => {
             success: true,
             count: result.rowCount,
             repayments: result.rows
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+// CUSTOMER REPAYMENT DETAILS
+const getMyRepaymentDetails = async (req, res, next) => {
+    try {
+        const result = await getPool().query(
+            `SELECT
+                r.*,
+                l.loan_number,
+                l.outstanding_balance
+            FROM repayments r
+            JOIN loans l
+                ON l.id = r.loan_id
+            JOIN customer_profiles cp
+                ON cp.id = r.customer_id
+            WHERE r.id = $1
+              AND cp.user_id = $2`,
+            [req.params.id, req.user.id]
+        );
+
+        if (!result.rowCount) {
+            return res.status(404).json({
+                success: false,
+                message: "Repayment not found."
+            });
+        }
+
+        res.json({
+            success: true,
+            repayment: result.rows[0]
         });
 
     } catch (error) {
@@ -352,8 +457,10 @@ const getMyAgentRepayments = async (req, res, next) => {
             FROM repayments r
             JOIN loans l
                 ON l.id = r.loan_id
+            JOIN customer_profiles cp
+                ON cp.id = r.customer_id
             JOIN users u
-                ON u.id = r.customer_id
+                ON u.id = cp.user_id
             WHERE r.submitted_by = $1
             ORDER BY r.submitted_at DESC`,
             [req.user.id]
@@ -392,8 +499,10 @@ const getAllRepayments = async (req, res, next) => {
             FROM repayments r
             JOIN loans l
                 ON l.id = r.loan_id
+            JOIN customer_profiles cp
+                ON cp.id = r.customer_id
             JOIN users u
-                ON u.id = r.customer_id
+                ON u.id = cp.user_id
             LEFT JOIN users submitter
                 ON submitter.id = r.submitted_by
             ORDER BY
@@ -427,10 +536,14 @@ const confirmRepayment = async (req, res, next) => {
         transactionStarted = true;
 
         const repaymentResult = await client.query(
-            `SELECT *
-             FROM repayments
-             WHERE id = $1
-             FOR UPDATE`,
+            `SELECT
+                r.*,
+                cp.user_id AS customer_user_id
+             FROM repayments r
+             JOIN customer_profiles cp
+                ON cp.id = r.customer_id
+             WHERE r.id = $1
+             FOR UPDATE OF r`,
             [id]
         );
 
@@ -474,8 +587,10 @@ const confirmRepayment = async (req, res, next) => {
             throw error;
         }
 
-        // Verify repayment belongs to the loan customer.
-        if (repayment.customer_id !== loan.customer_id) {
+        if (
+            String(repayment.customer_id) !==
+            String(loan.customer_id)
+        ) {
             const error = new Error(
                 "Repayment customer does not match the loan owner."
             );
@@ -483,7 +598,6 @@ const confirmRepayment = async (req, res, next) => {
             throw error;
         }
 
-        // Update loan balances directly in PostgreSQL.
         const updatedLoan = await client.query(
             `UPDATE loans
              SET
@@ -513,7 +627,6 @@ const confirmRepayment = async (req, res, next) => {
 
         const newLoan = updatedLoan.rows[0];
 
-        // Confirm repayment.
         const confirmed = await client.query(
             `UPDATE repayments
              SET status = 'confirmed',
@@ -529,11 +642,13 @@ const confirmRepayment = async (req, res, next) => {
 
         const confirmedRepayment = confirmed.rows[0];
 
-        // Create balanced ledger entries.
         await recordBalancedTransaction(client, {
             entryType: "loan_repayment",
             loanId: loan.id,
-            customerId: loan.customer_id,
+
+            // financial_ledger.customer_id references users.id.
+            customerId: repayment.customer_user_id,
+
             sourceType: "repayment",
             sourceId: repayment.id,
             reference: repayment.transaction_reference,
@@ -542,7 +657,6 @@ const confirmRepayment = async (req, res, next) => {
             amount: repayment.amount
         });
 
-        // Record audit activity.
         await createAuditLog(client, {
             userId: req.user.id,
             action: "repayment_confirmed",
@@ -563,9 +677,9 @@ const confirmRepayment = async (req, res, next) => {
             ipAddress: req.ip
         });
 
-        // Notify customer.
+        // notifications.user_id references users.id.
         await createNotification(
-            repayment.customer_id,
+            repayment.customer_user_id,
             "Repayment Confirmed",
             `Your repayment of ₦${Number(repayment.amount).toLocaleString("en-NG")} has been confirmed successfully.`,
             "repayment",
@@ -643,10 +757,14 @@ const rejectRepayment = async (req, res, next) => {
         transactionStarted = true;
 
         const repaymentResult = await client.query(
-            `SELECT *
-             FROM repayments
-             WHERE id = $1
-             FOR UPDATE`,
+            `SELECT
+                r.*,
+                cp.user_id AS customer_user_id
+             FROM repayments r
+             JOIN customer_profiles cp
+                ON cp.id = r.customer_id
+             WHERE r.id = $1
+             FOR UPDATE OF r`,
             [id]
         );
 
@@ -685,7 +803,6 @@ const rejectRepayment = async (req, res, next) => {
 
         const rejectedRepayment = result.rows[0];
 
-        // Record audit activity.
         await createAuditLog(client, {
             userId: req.user.id,
             action: "repayment_rejected",
@@ -702,9 +819,8 @@ const rejectRepayment = async (req, res, next) => {
             ipAddress: req.ip
         });
 
-        // Notify customer.
         await createNotification(
-            repayment.customer_id,
+            repayment.customer_user_id,
             "Repayment Rejected",
             `Your repayment submission was rejected. Reason: ${reason}`,
             "repayment",
@@ -751,6 +867,7 @@ const rejectRepayment = async (req, res, next) => {
 module.exports = {
     submitRepayment,
     getMyRepayments,
+    getMyRepaymentDetails,
     getMyAgentRepayments,
     getAllRepayments,
     confirmRepayment,
